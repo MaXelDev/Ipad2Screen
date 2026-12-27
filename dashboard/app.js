@@ -232,7 +232,7 @@
       mark($("game"), "hassnd", true);
       for (i = 0; i < v.list.length; i++) { b = v.list[i]; h += '<div class="vx btn" role="button" data-cmd="' + esc(b.id) + '"><svg viewBox="0 0 24 24"><g class="st">' + (SND[b.icon] || ICON.music) + "</g></svg><span>" + esc(b.label) + "</span></div>"; }
       $("v-list").innerHTML = $("s-list").innerHTML = h;
-      i = { all: "En vocal : tout le salon entend.", linked: "Toi seul entends. En vocal sur Discord, tout le salon entendra.", me: "Toi seul entends. Pour tes amis : relie Discord dans iPad Screen Studio." }[v.to];
+      i = { all: "En vocal : tout le salon entend.", linked: "Toi seul entends. En vocal sur Discord, tout le salon entendra.", me: "Toi seul entends. Pour tes amis : relie Discord dans Ipad2Screen Studio." }[v.to];
       txt("v-note", i); txt("s-note", i);
     },
     games: function (list) {
@@ -241,7 +241,7 @@
         g = list[i];
         h += '<div class="g btn" role="button" aria-label="' + esc(g.label) + '" data-cmd="' + esc(g.id) + '">' + cover(g) + "<b>" + esc(g.label) + "</b><small>" + esc(g.when) + "</small></div>";
       }
-      $("g-list").innerHTML = h || '<div class="mut">Aucun jeu trouvé. Ajoute les tiens dans iPad Screen Studio.</div>';
+      $("g-list").innerHTML = h || '<div class="mut">Aucun jeu trouvé. Ajoute les tiens dans Ipad2Screen Studio.</div>';
     },
     playing: function (g) {
       var el = $("game");
@@ -259,7 +259,7 @@
       txt("d-state", !d.open ? "" : (ok ? r.channel : d.voice) ? "en vocal" : "ouvert");
       if (!d.open) { empty("d-body", 'Discord est fermé<br><div class="open btn" role="button" data-cmd="dopen">Ouvrir</div>'); }
       else if (r.status === "auth") { empty("d-body", "Accepte la demande<br>dans Discord sur le PC"); }
-      else if (r.status === "refused") { empty("d-body", r.why === "redirect" ? "Ajoute http://localhost<br>dans OAuth2 > Redirects,<br>puis relance iPad Screen" : r.why === "owner" ? "L'application Discord doit<br>être à ton compte, pas à<br>une équipe (Relier Discord)" : "Accès refusé par Discord<br>voir le journal sur le PC"); }
+      else if (r.status === "refused") { empty("d-body", r.why === "redirect" ? "Ajoute http://localhost<br>dans OAuth2 > Redirects,<br>puis relance Ipad2Screen" : r.why === "owner" ? "L'application Discord doit<br>être à ton compte, pas à<br>une équipe (Relier Discord)" : "Accès refusé par Discord<br>voir le journal sur le PC"); }
       else if (ok && r.channel) {
         h = '<div class="chan">' + esc(r.channel) + "</div>";
         for (i = 0; i < r.users.length; i++) {
@@ -403,7 +403,7 @@
     var c = defs[id], d = extra[id], b = c && $("b-" + id); if (!c || d === undefined) { return; }
     if (c.type === "gauge") { d = d && d.v != null ? d.v : null; txt("s-" + id, d == null ? "--" : Math.abs(d) < 10 ? Math.round(d * 10) / 10 : Math.round(d)); ring("m-" + id, d == null ? 0 : 100 * d / (c.max || 100)); return; }
     if (!FILL[c.type]) { return; }
-    if (d && d.todo) { b.innerHTML = '<div class="empty">' + esc(d.todo) + '<br>dans iPad Screen Studio</div>'; return; }
+    if (d && d.todo) { b.innerHTML = '<div class="empty">' + esc(d.todo) + '<br>dans Ipad2Screen Studio</div>'; return; }
     if (!d || d.error) { b.innerHTML = '<div class="empty">Indisponible<br>nouvel essai bientôt</div>'; return; }
     FILL[c.type](c, d, b);
   }
@@ -505,7 +505,7 @@
       if (!snap.hasOwnProperty(k) || !render[k]) { continue; }
       if (k === "quota") { render.quota(snap[k] || {}); continue; }
       if (k === "cube" && snap[k] && snap[k].off) { mark($("claude"), "withcube", false); continue; }
-      if (snap[k] && snap[k].off) { if (FAIL[k]) { empty(FAIL[k], "Non configuré<br>voir iPad Screen Studio"); } continue; }
+      if (snap[k] && snap[k].off) { if (FAIL[k]) { empty(FAIL[k], "Non configuré<br>voir Ipad2Screen Studio"); } continue; }
       if (snap[k] && snap[k].error) { if (FAIL[k]) { empty(FAIL[k], "Service injoignable<br>nouvel essai dans 30 s"); } continue; }
       try { render[k](snap[k]); } catch (e) { if (window.console) { console.error(k + " : " + e); } }
     }

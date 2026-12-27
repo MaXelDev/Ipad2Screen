@@ -102,7 +102,7 @@ class Session:
 
     def token(self, **form):
         d = urllib.parse.urlencode(dict(client_id=self.cid, client_secret=self.secret(), **form)).encode()
-        r = urllib.request.Request("https://discord.com/api/oauth2/token", d, {"User-Agent": "ipad-screen (local, 1.0)"})
+        r = urllib.request.Request("https://discord.com/api/oauth2/token", d, {"User-Agent": "ipad2screen (local, 1.0)"})
         with urllib.request.urlopen(r, timeout=12) as f: t = json.load(f)
         self.save(t["refresh_token"]); return t["access_token"]
 
@@ -179,7 +179,7 @@ class Session:
 def check(client_id, secret):
     """Avant d'enregistrer : l'identifiant et le secret sont-ils bons, et l'application est-elle à une personne ? "" si tout va bien."""
     def call(path, form=None, **h):
-        r = urllib.request.Request("https://discord.com/api/v10" + path, urllib.parse.urlencode(form).encode() if form else None, {"User-Agent": "ipad-screen (local, 1.0)", **h})
+        r = urllib.request.Request("https://discord.com/api/v10" + path, urllib.parse.urlencode(form).encode() if form else None, {"User-Agent": "ipad2screen (local, 1.0)", **h})
         with urllib.request.urlopen(r, timeout=12) as f: return json.load(f)
     try:
         t = call("/oauth2/token", {"grant_type": "client_credentials", "scope": "identify", "client_id": client_id, "client_secret": secret})

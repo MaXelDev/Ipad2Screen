@@ -1,14 +1,19 @@
 #!/usr/bin/env bash
-# Installe (ou met à jour) la partie PC dans ~/.app/ipad-screen. À refaire après chaque modification.
+# Installe (ou met à jour) la partie PC dans ~/.app/ipad2screen. À refaire après chaque modification.
 # Le Studio (app de réglages) est compilé ici si Rust est présent ; ./install.sh --sans-studio pour s'en passer.
 set -euo pipefail
 cd "$(dirname "$0")"
-D="$HOME/.app/ipad-screen"; C="${XDG_CONFIG_HOME:-$HOME/.config}/ipad-screen"
+D="$HOME/.app/ipad2screen"; C="${XDG_CONFIG_HOME:-$HOME/.config}/ipad2screen"
 for c in iproxy python3 gst-inspect-1.0; do command -v $c >/dev/null || { echo "il manque « $c » : voir les prérequis du README"; exit 1; }; done
 python3 -c 'import psutil, PIL' 2>/dev/null || { echo "il manque psutil ou Pillow : voir les prérequis du README"; exit 1; }
+# Ancien nom (iPad Screen, jusqu'à la 1.2) : les dossiers sont renommés, un lien garde les anciens chemins valables.
+for p in "$HOME/.app" "$(dirname "$C")"; do
+  [ -d "$p/ipad-screen" ] && [ ! -L "$p/ipad-screen" ] && [ ! -e "$p/ipad2screen" ] && { mv "$p/ipad-screen" "$p/ipad2screen"; ln -s ipad2screen "$p/ipad-screen"; echo "renommé : $p/ipad2screen"; }
+done
+A="$(dirname "$C")/autostart"; [ -f "$A/ipad-screen.desktop" ] && mv "$A/ipad-screen.desktop" "$A/ipad2screen.desktop"
 gst-inspect-1.0 openh264enc >/dev/null 2>&1 || echo "attention : encodeur openh264enc absent, le 2e écran ne marchera pas (voir README)"
 
-# Réglages perso : dans ~/.config/ipad-screen, créés une fois, jamais écrasés. Les anciens (à côté du code) sont repris.
+# Réglages perso : dans ~/.config/ipad2screen, créés une fois, jamais écrasés. Les anciens (à côté du code) sont repris.
 mkdir -p "$C"
 for f in config buttons; do
   if [ ! -e "$C/$f.json" ]; then
@@ -37,14 +42,14 @@ if [ "${1:-}" != "--sans-studio" ]; then
     cat > "$S/applications/ipad-studio.desktop" <<EOF
 [Desktop Entry]
 Type=Application
-Name=iPad Screen Studio
+Name=Ipad2Screen Studio
 Comment=Personnaliser le dashboard de l'iPad
 Exec="$D/ipad-studio"
 Icon=ipad-studio
 Categories=Settings;Utility;
 StartupWMClass=ipad-studio
 EOF
-    echo "Studio installé : « iPad Screen Studio » dans les applications"
+    echo "Studio installé : « Ipad2Screen Studio » dans les applications"
   else echo "Studio non installé : il faut Rust (sudo dnf install cargo), puis relancer ./install.sh"; fi
 fi
 echo "installé dans $D — relancer : IpadStop puis IpadDash"

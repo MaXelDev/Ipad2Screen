@@ -96,7 +96,7 @@ impl Studio {
         for i in 0..4 { p.rect_filled(egui::Rect::from_center_size(c, vec2(42.0, 32.0)).expand((8 - 2 * i) as f32), 12.0, VIOLET.gamma_multiply(0.05)); }
         p.rect(egui::Rect::from_center_size(c, vec2(42.0, 32.0)), 7.0, look::BG, Stroke::new(1.8, VIOLET), StrokeKind::Inside);
         for (i, (h, col)) in [(8.0, CYAN), (15.0, VIOLET), (11.0, look::PINK)].into_iter().enumerate() { p.rect_filled(egui::Rect::from_min_max(pos2(c.x - 12.0 + i as f32 * 9.0, c.y + 9.0 - h), pos2(c.x - 6.0 + i as f32 * 9.0, c.y + 9.0)), 2.0, col); }
-        p.text(c + vec2(34.0, -9.0), Align2::LEFT_CENTER, "iPad Screen", bold(17.0), TEXT); p.text(c + vec2(34.0, 11.0), Align2::LEFT_CENTER, "STUDIO", bold(11.0), CYAN);
+        p.text(c + vec2(34.0, -9.0), Align2::LEFT_CENTER, "Ipad2Screen", bold(17.0), TEXT); p.text(c + vec2(34.0, 11.0), Align2::LEFT_CENTER, "STUDIO", bold(11.0), CYAN);
         ui.add_space(12.0);
         for (sec, name, icon) in SECTIONS {
             if *sec == Section::Games && !model::WIN { continue }

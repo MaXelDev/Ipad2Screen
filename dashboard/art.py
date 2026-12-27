@@ -1,5 +1,5 @@
 """Affiches, fonds et logos des jeux. Dans l'ordre : tes images, celles de SKlauncher s'il est installé, celles de Steam.
-Tes images : dossier images des réglages (%APPDATA%\\ipad-screen ou ~/.config/ipad-screen), <nom>-affiche, <nom>-fond ou <nom>-logo (.jpg, .png, .webp), par exemple roblox-fond.jpg.
+Tes images : dossier images des réglages (%APPDATA%\\ipad-screen ou ~/.config/ipad2screen), <nom>-affiche, <nom>-fond ou <nom>-logo (.jpg, .png, .webp), par exemple roblox-fond.jpg.
 Les images trouvées en ligne restent dans le cache de ce PC ; "online_images": false dans config.json l'interdit."""
 import glob, io, json, os, re, struct, threading, urllib.parse, urllib.request
 import providers
@@ -18,7 +18,7 @@ def plain(s): return re.sub(r"[^a-z0-9]", "", s.lower())
 
 
 def _get(url):
-    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "ipad-screen"}), timeout=10) as r: return r.read(12000000)
+    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "ipad2screen"}), timeout=10) as r: return r.read(12000000)
 
 
 def _save(name, data):

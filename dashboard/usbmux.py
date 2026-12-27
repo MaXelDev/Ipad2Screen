@@ -26,7 +26,7 @@ def _read(s, n):
 
 
 def _ask(s, kind, **args):
-    body = plistlib.dumps(dict(MessageType=kind, ClientVersionString="ipad-screen", ProgName="ipad-screen",
+    body = plistlib.dumps(dict(MessageType=kind, ClientVersionString="ipad2screen", ProgName="ipad2screen",
                                kLibUSBMuxVersion=3, **args))
     s.sendall(struct.pack("<IIII", 16 + len(body), 1, 8, 1) + body)      # taille, version, plist, étiquette
     size = struct.unpack("<IIII", _read(s, 16))[0]

@@ -296,7 +296,7 @@ def _known_folder(guid):
     return p.value
 
 
-CAPTURES = os.path.join(_known_folder("{33E28130-4E1E-4676-835A-98395C3BC3BB}"), "Captures iPad Screen")       # dans Images
+CAPTURES = os.path.join(_known_folder("{33E28130-4E1E-4676-835A-98395C3BC3BB}"), "Captures Ipad2Screen")       # dans Images
 def capture():
     """Écran principal dans un PNG. None si l'image est toute noire (jeu en plein écran exclusif)."""
     from PIL import ImageGrab

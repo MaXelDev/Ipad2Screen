@@ -118,7 +118,7 @@ def discord():
 
 # ---- Trousseau GNOME (mêmes noms que le module keyring de Windows) ----
 def get_password(service, key): return _out("secret-tool", "lookup", "service", service, "key", key).strip() or None
-def set_password(service, key, value): subprocess.run(["secret-tool", "store", "--label", "iPad Screen " + key, "service", service, "key", key], input=value.encode(), check=True, timeout=60)
+def set_password(service, key, value): subprocess.run(["secret-tool", "store", "--label", "Ipad2Screen " + key, "service", service, "key", key], input=value.encode(), check=True, timeout=60)
 def delete_password(service, key): subprocess.run(["secret-tool", "clear", "service", service, "key", key], timeout=30)
 
 

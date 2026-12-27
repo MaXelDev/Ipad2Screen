@@ -1,4 +1,4 @@
-"""Lanceur Windows d'iPad Screen (installé avec son propre Python).
+"""Lanceur Windows d'Ipad2Screen (installé avec son propre Python).
   (rien)            lance le dashboard en arrière-plan       --auto  pareil, sans message (démarrage de Windows)
   --stop            l'arrête                                 --setup crée les réglages d'exemple
   --secret NOM      range un mot de passe dans le Gestionnaire d'identification
@@ -21,7 +21,7 @@ for f in (k32.SetEvent, k32.CloseHandle): f.argtypes = [ctypes.c_void_p]
 k32.WaitForSingleObject.argtypes = [ctypes.c_void_p, ctypes.c_uint32]
 
 
-def box(text, kind=0x40): return ctypes.windll.user32.MessageBoxW(None, text, "iPad Screen", kind | 0x10000)
+def box(text, kind=0x40): return ctypes.windll.user32.MessageBoxW(None, text, "Ipad2Screen", kind | 0x10000)
 
 
 def running():
@@ -59,7 +59,7 @@ def check_settings():
 def start(auto):
     stop_event = k32.CreateEventW(None, True, False, EVENT)
     if ctypes.get_last_error() == 183:           # existe déjà
-        if not auto: box("Le dashboard tourne déjà.\nPour le relancer : « iPad Screen - Arrêter », puis « iPad Screen ».")
+        if not auto: box("Le dashboard tourne déjà.\nPour le relancer : « Ipad2Screen - Arrêter », puis « Ipad2Screen ».")
         return 0
     setup()
     # le journal repart de zéro à chaque lancement
@@ -157,9 +157,9 @@ su mobile -c uicache; killall iPadScreen 2>/dev/null || true; sleep 1; uiopen ip
 def package():
     """Archive tar de l'app, prête à déplier dans /Applications/iPadScreen.app."""
     import build_embedded
-    res = os.path.join(APP, "iPadScreen", "Resources")
+    res = os.path.join(APP, "Ipad2Screen", "Resources")
     files = {f: os.path.join(res, f) for f in sorted(os.listdir(res)) if f != "dashboard.html"}
-    files.update({"iPadScreen.new": os.path.join(APP, "prebuilt", "iPadScreen"), "ent.plist": os.path.join(APP, "ent.plist")})
+    files.update({"iPadScreen.new": os.path.join(APP, "prebuilt", "Ipad2Screen"), "ent.plist": os.path.join(APP, "ent.plist")})
     out = io.BytesIO()
     with tarfile.open(fileobj=out, mode="w", format=tarfile.USTAR_FORMAT) as t:
         def add(name, data):

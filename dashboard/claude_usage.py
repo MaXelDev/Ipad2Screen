@@ -3,7 +3,7 @@ Aucun mot de passe ni jeton n'est lu. Réglée dans ~/.claude/settings.json par 
 Lancé par Claude Code : lit son JSON, garde les pourcentages, affiche une ligne courte."""
 import json, os, sys, time
 
-FILE = os.path.join(os.environ.get("APPDATA") or os.path.expanduser("~/.config"), "ipad-screen", "claude.json")
+FILE = os.path.join(os.environ.get("APPDATA") or os.path.expanduser("~/.config"), "ipad-screen" if os.name == "nt" else "ipad2screen", "claude.json")
 SETTINGS = os.path.join(os.environ.get("CLAUDE_CONFIG_DIR") or os.path.expanduser("~/.claude"), "settings.json")
 NAMES = (("session", "five_hour"), ("semaine", "seven_day"))
 
@@ -55,7 +55,7 @@ def install(python, on=True):
         del s["statusLine"]
     else: s["statusLine"] = {"type": "command", "command": '"%s" "%s"' % (python.replace("\\", "/"), os.path.abspath(__file__).replace("\\", "/"))}
     if os.path.exists(SETTINGS):
-        with open(SETTINGS, encoding="utf-8") as f, open(SETTINGS + ".ipad-screen-backup", "w", encoding="utf-8") as b: b.write(f.read())
+        with open(SETTINGS, encoding="utf-8") as f, open(SETTINGS + ".ipad2screen-backup", "w", encoding="utf-8") as b: b.write(f.read())
     os.makedirs(os.path.dirname(SETTINGS), exist_ok=True)
     with open(SETTINGS + ".tmp", "w", encoding="utf-8") as f: json.dump(s, f, indent=2, ensure_ascii=False)
     os.replace(SETTINGS + ".tmp", SETTINGS)

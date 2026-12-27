@@ -40,16 +40,16 @@ jobs:
         run: |
           export XDG_RUNTIME_DIR=/tmp/run; mkdir -p -m 700 $XDG_RUNTIME_DIR
           ./install.sh
-          H="$HOME/.app/ipad-screen/dashboard/studio.py"
+          H="$HOME/.app/ipad2screen/dashboard/studio.py"
           for a in on off; do python3 "$H" autostart $a; done
           python3 "$H" engine start | tee /tmp/engine; grep -q true /tmp/engine || { cat ~/.cache/ipaddash.log; exit 1; }
-          xvfb-run -a -s "-screen 0 1440x860x24" bash -c "LIBGL_ALWAYS_SOFTWARE=1 $HOME/.app/ipad-screen/ipad-studio & sleep 12; import -window root /tmp/captures/fedora.png; kill %1"
+          xvfb-run -a -s "-screen 0 1440x860x24" bash -c "LIBGL_ALWAYS_SOFTWARE=1 $HOME/.app/ipad2screen/ipad-studio & sleep 12; import -window root /tmp/captures/fedora.png; kill %1"
           python3 "$H" engine stop | grep -q false
           cat ~/.cache/ipaddash.log
       - name: Archive
         run: |
           git config --global --add safe.directory "$PWD"
-          V=$(sed -n 's/^version = "\(.*\)"/\1/p' studio/Cargo.toml | head -1); N="ipad-screen-$V"
+          V=$(sed -n 's/^version = "\(.*\)"/\1/p' studio/Cargo.toml | head -1); N="ipad2screen-$V"
           mkdir -p "/tmp/a/$N"; git archive HEAD . ':(exclude)windows' ':(exclude).github' ':(exclude)dashboard/win.py' ':(exclude)dashboard/usbmux.py' ':(exclude)dashboard/games.py' ':(exclude)dashboard/art.py' ':(exclude)dashboard/test_win.py' ':(exclude)dashboard/*.windows.example.json' | tar x -C "/tmp/a/$N"
           install -m 755 studio/target/release/ipad-studio "/tmp/a/$N/studio/ipad-studio"
           tar czf "/tmp/$N-linux.tar.gz" -C /tmp/a "$N"; ls -la /tmp/*.tar.gz
@@ -61,4 +61,4 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: linux
-          path: /tmp/ipad-screen-*-linux.tar.gz
+          path: /tmp/ipad2screen-*-linux.tar.gz

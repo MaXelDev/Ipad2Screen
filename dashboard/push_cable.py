@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pont PC <-> app iPadScreen par le CÂBLE (bidirectionnel, une ligne = un objet JSON).
+"""Pont PC <-> app Ipad2Screen par le CÂBLE (bidirectionnel, une ligne = un objet JSON).
 PC -> iPad : données du dashboard, envoyées seulement quand elles changent, + {"ack":"<id>"} après un appui.
 iPad -> PC : appuis {"cmd":"<id>"} -> commande de la LISTE BLANCHE buttons.json (jamais arbitraire) ;
              {"cmd":"refresh"} -> tout renvoyer (page rechargée).
@@ -16,7 +16,7 @@ if WIN: import games, usbmux, win
 voice = games if WIN else system                          # Discord sans configuration : ouvert, en vocal, volume
 
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].isdigit() else 5902
-SCREEN = "exec python3 '%s' >>\"$HOME/.cache/ipadscreen.log\" 2>&1" % os.path.join(HERE, "..", "pc-pipeline", "second_screen.py")
+SCREEN = "exec python3 '%s' >>\"$HOME/.cache/ipad2screen.log\" 2>&1" % os.path.join(HERE, "..", "pc-pipeline", "second_screen.py")
 STUDIO = os.path.join(providers.DATA, "studio.json")      # port et jeton du Studio, lisible par l'utilisateur seulement
 
 ACTIONS = {}                       # liste blanche id -> commande : rien d'autre ne peut être lancé

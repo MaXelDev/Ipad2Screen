@@ -3,8 +3,8 @@ name = "ipad-studio"
 version = "1.2.0"
 edition = "2024"
 license = "MIT"
-description = "Réglages du dashboard iPad Screen (Windows et Linux)"
-repository = "https://github.com/MaXelDev/ipad-screen"
+description = "Réglages du dashboard Ipad2Screen (Windows et Linux)"
+repository = "https://github.com/MaXelDev/Ipad2Screen"
 
 [dependencies]
 base64 = "0.23.1"

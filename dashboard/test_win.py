@@ -60,7 +60,7 @@ now = time.mktime((2026, 3, 2, 0, 30, 0, 0, 0, -1))
 assert [games.when(now - h * 3600, now) for h in (0, 1, 30)] == ["aujourd'hui", "hier", "il y a 2 j"] and games.when(0) == ""
 
 # Discord : faux serveur sur un tuyau Windows (autorisation, salon, parole, micro, fermeture)
-name = r"\\.\pipe\ipad-screen-test-%d" % os.getpid(); calls, muted = [], [False]
+name = r"\\.\pipe\ipad2screen-test-%d" % os.getpid(); calls, muted = [], [False]
 h = _winapi.CreateNamedPipe(name, _winapi.PIPE_ACCESS_DUPLEX, 0, 1, 65536, 65536, 0, 0)
 def say(o, op=1): b = J.dumps(o).encode(); _winapi.WriteFile(h, struct.pack("<II", op, len(b)) + b)
 def person(i, n, m=False): return {"user": {"id": i, "username": n}, "nick": n, "voice_state": {"self_mute": m}}

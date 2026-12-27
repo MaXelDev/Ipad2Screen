@@ -1,8 +1,8 @@
 """Fabrique les fichiers d'une release dans dist/ (Windows) :
     python -m venv windows\\.venv
     windows\\.venv\\Scripts\\python windows\\tools\\build_installer.py 1.0.0
-- iPadScreen-Setup-<version>.exe : l'app, son propre Python (paquet embarqué de python.org) et ses bibliothèques.
-- ipad-screen-<version>-linux.tar.gz : le dépôt au dernier commit, sans la partie Windows (install.sh y compile le Studio).
+- Ipad2Screen-Setup-<version>.exe : l'app, son propre Python (paquet embarqué de python.org) et ses bibliothèques.
+- ipad2screen-<version>-linux.tar.gz : le dépôt au dernier commit, sans la partie Windows (install.sh y compile le Studio).
 Il faut Inno Setup 6 (winget install JRSoftware.InnoSetup) et Rust (rustup) pour le Studio."""
 import hashlib, os, shutil, subprocess, sys, urllib.request, zipfile
 from pathlib import Path
@@ -14,10 +14,10 @@ SITE = OUT / "runtime" / "Lib" / "site-packages"
 PYTHON = "3.14.2"
 PYTHON_SHA256 = "f05e28d161c6b15af64a7cb7f08b4a22b3a6b03eee71baee24ea557b3bdd5798"
 # Liste fermée : les réglages perso (config.json, buttons.json) ne peuvent pas partir dans l'installateur.
-FILES = ["LICENSE", "README.md", "app/ent.plist", "app/prebuilt/iPadScreen"] + ["dashboard/" + f for f in (
+FILES = ["LICENSE", "README.md", "app/ent.plist", "app/prebuilt/Ipad2Screen"] + ["dashboard/" + f for f in (
     "app.js", "index.html", "style.css", "build_embedded.py", "cube.py", "providers.py", "push_cable.py", "server.py",
     "usbmux.py", "win.py", "layout.py", "cards.py", "studio.py", "games.py", "discord_rpc.py", "sounds.py", "art.py", "claude_usage.py", "config.windows.example.json", "buttons.windows.example.json")] + [
-    "app/iPadScreen/Resources/" + f for f in ("Info.plist", "config.plist", "Icon-60@2x.png", "Icon-76.png", "Icon-76@2x.png")]
+    "app/Ipad2Screen/Resources/" + f for f in ("Info.plist", "config.plist", "Icon-60@2x.png", "Icon-76.png", "Icon-76@2x.png")]
 
 
 def python():
@@ -31,7 +31,7 @@ def python():
 
 
 def studio():
-    """iPad Screen Studio. Les chemins de ce PC sont retirés du programme."""
+    """Ipad2Screen Studio. Les chemins de ce PC sont retirés du programme."""
     env = {**os.environ, "RUSTFLAGS": f"--remap-path-prefix={Path.home()}=~"}
     subprocess.run(["cargo", "build", "--release", "--locked"], cwd=ROOT / "studio", env=env, check=True)
     exe = ROOT / "studio/target/release/ipad-studio.exe"
@@ -55,8 +55,8 @@ def main():
         ("LOCALAPPDATA", "Programs/Inno Setup 6"), ("ProgramFiles(x86)", "Inno Setup 6"))) if p.exists())
     subprocess.run([iscc, "/Qp", f"/DVersion={version}", f"/DApp={OUT}", f"/O{DIST}", ROOT / "windows/tools/installer.iss"], check=True)
     # autocrlf désactivé : bash refuse les fins de ligne Windows
-    subprocess.run(["git", "-c", "core.autocrlf=false", "-C", ROOT, "archive", f"--prefix=ipad-screen-{version}/",
-                    "-o", DIST / f"ipad-screen-{version}-linux.tar.gz", "HEAD", ".", ":(exclude)windows", ":(exclude).github",
+    subprocess.run(["git", "-c", "core.autocrlf=false", "-C", ROOT, "archive", f"--prefix=ipad2screen-{version}/",
+                    "-o", DIST / f"ipad2screen-{version}-linux.tar.gz", "HEAD", ".", ":(exclude)windows", ":(exclude).github",
                     *(f":(exclude)dashboard/{f}" for f in ("win.py", "usbmux.py", "discord_rpc.py", "sounds.py", "test_win.py",
                     "buttons.windows.example.json", "config.windows.example.json"))], check=True)
     for f in sorted(DIST.glob(f"*{version}*")): print(f.name, f.stat().st_size // 1000, "Ko")

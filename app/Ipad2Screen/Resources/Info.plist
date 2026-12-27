@@ -3,10 +3,10 @@
 <plist version="1.0">
 <dict>
   <key>CFBundleDevelopmentRegion</key><string>fr</string>
-  <key>CFBundleDisplayName</key><string>iPad Screen</string>
+  <key>CFBundleDisplayName</key><string>Ipad2Screen</string>
   <key>CFBundleExecutable</key><string>iPadScreen</string>
   <key>CFBundleIdentifier</key><string>com.maxel.ipadscreen</string>
-  <key>CFBundleName</key><string>iPadScreen</string>
+  <key>CFBundleName</key><string>Ipad2Screen</string>
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>CFBundleShortVersionString</key><string>0.1.0</string>
   <key>CFBundleVersion</key><string>0.1.0</string>

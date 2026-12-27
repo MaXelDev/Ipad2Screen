@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Génère app/iPadScreen/Resources/dashboard.html : page autonome (CSS+JS en ligne, drapeau câble) pour l'app native iOS 9."""
+"""Génère app/Ipad2Screen/Resources/dashboard.html : page autonome (CSS+JS en ligne, drapeau câble) pour l'app native iOS 9."""
 import hashlib, os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, "..", "app", "iPadScreen", "Resources", "dashboard.html")
+OUT = os.path.join(HERE, "..", "app", "Ipad2Screen", "Resources", "dashboard.html")
 
 
 def build():

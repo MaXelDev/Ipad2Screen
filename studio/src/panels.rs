@@ -413,7 +413,7 @@ impl Studio {
         section(ui, "Mes réglages", |ui| {
             small(ui, "Le même fichier marche sous Windows et sous Linux. Les mots de passe n'y sont pas ; les images restent sur ce PC.");
             ui.horizontal_wrapped(|ui| {
-                if plain(ui, "Exporter…").clicked() { self.eng.later("file:export", || rfd::FileDialog::new().set_file_name("ipad-screen.json").add_filter("Réglages", &["json"]).save_file().map_or(Value::Null, |p| p.to_string_lossy().into_owned().into())) }
+                if plain(ui, "Exporter…").clicked() { self.eng.later("file:export", || rfd::FileDialog::new().set_file_name("ipad2screen.json").add_filter("Réglages", &["json"]).save_file().map_or(Value::Null, |p| p.to_string_lossy().into_owned().into())) }
                 if plain(ui, "Importer…").clicked() { self.browse("import", "Réglages", &["json"]) }
                 if plain(ui, "Ouvrir le dossier").clicked() { open(&self.store.dir) }
             });
@@ -423,7 +423,7 @@ impl Studio {
                 ui.horizontal(|ui| { let when = fs::metadata(&p).and_then(|m| m.modified()).ok().and_then(|t| t.elapsed().ok()).map_or(String::new(), ago); if plain(ui, "Remettre").clicked() { match self.store.import(&p) { Ok(()) => { self.page = 0; self.say("Sauvegarde remise (Ctrl+Z pour revenir)") } Err(e) => self.fail(e) } } ui.label(file_name(&p.to_string_lossy()).split_once(' ').map_or(String::new(), |n| n.1.to_string())); small(ui, &when); });
             });
         });
-        if model::WIN { section(ui, "App de l'iPad", |ui| { small(ui, "Copie l'app iPadScreen sur l'iPad jailbreaké, par le câble. À faire une seule fois."); if plain(ui, "Installer sur l'iPad…").clicked() && !self.eng.wizard("--install-app") { self.fail("L'assistant n'a pas pu s'ouvrir") } }) }
+        if model::WIN { section(ui, "App de l'iPad", |ui| { small(ui, "Copie l'app Ipad2Screen sur l'iPad jailbreaké, par le câble. À faire une seule fois."); if plain(ui, "Installer sur l'iPad…").clicked() && !self.eng.wizard("--install-app") { self.fail("L'assistant n'a pas pu s'ouvrir") } }) }
         section(ui, "Journal", |ui| {
             if self.log.as_ref().is_none_or(|(t, _)| t.elapsed() > Duration::from_secs(2)) {
                 let p = if model::WIN { self.store.dir.join("ipaddash.log") } else { crate::store::home_dir().join(".cache/ipaddash.log") }; let t = fs::read(p).map(|b| String::from_utf8_lossy(&b).into_owned()).unwrap_or_default(); let l: Vec<_> = t.lines().collect();
@@ -432,7 +432,7 @@ impl Studio {
             let t = self.log.as_ref().map_or("", |l| l.1.as_str());
             egui::ScrollArea::vertical().id_salt("journal").max_height(220.0).stick_to_bottom(true).show(ui, |ui| ui.add(egui::Label::new(RichText::new(if t.is_empty() { "Vide" } else { t }).monospace().size(12.0).color(MUTED)).wrap()));
         });
-        ui.label(RichText::new(format!("iPad Screen Studio {}", env!("CARGO_PKG_VERSION"))).color(MUTED).size(12.0)); ui.hyperlink_to("Code source", env!("CARGO_PKG_REPOSITORY"));
+        ui.label(RichText::new(format!("Ipad2Screen Studio {}", env!("CARGO_PKG_VERSION"))).color(MUTED).size(12.0)); ui.hyperlink_to("Code source", env!("CARGO_PKG_REPOSITORY"));
         if self.store.home.join("dashboard/studio.py").exists() { return }
         ui.label(RichText::new("Le dashboard n'est pas installé à sa place habituelle : lance le Studio depuis son dossier.").color(AMBER));
     }

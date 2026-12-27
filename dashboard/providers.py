@@ -8,11 +8,11 @@ WIN = os.name == "nt"
 if WIN:
     import win; system = win
 else: import linux as system
-DATA = win.DATA if WIN else os.path.join(os.environ.get("XDG_CONFIG_HOME") or os.path.expanduser("~/.config"), "ipad-screen")      # réglages perso
+DATA = win.DATA if WIN else os.path.join(os.environ.get("XDG_CONFIG_HOME") or os.path.expanduser("~/.config"), "ipad2screen")      # réglages perso
 
 
 def load(name, default=None):
-    """name.json (réglages perso, hors git : %APPDATA%\\ipad-screen ou ~/.config/ipad-screen), sinon l'exemple."""
+    """name.json (réglages perso, hors git : %APPDATA%\\ipad-screen ou ~/.config/ipad2screen), sinon l'exemple."""
     here = os.path.dirname(os.path.abspath(__file__))
     files = [os.path.join(DATA, name + ".json")] + ([os.path.join(here, name + ".windows.example.json")] if WIN else
              [os.path.join(here, name + ".json"), os.path.join(here, name + ".example.json")])      # avant : à côté du code

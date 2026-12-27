@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""2e écran : moniteur virtuel GNOME -> H.264 -> câble -> app iPadScreen, et toucher iPad -> GNOME.
+"""2e écran : moniteur virtuel GNOME -> H.264 -> câble -> app Ipad2Screen, et toucher iPad -> GNOME.
 Lancé par la tuile « 2e écran » (via push_cable.py) ; le moniteur et ses fenêtres
-restent quand l'iPad quitte ce mode, et la vidéo reprend au retour. Arrêt : IpadScreenOff, IpadStop ou GNOME.
+restent quand l'iPad quitte ce mode, et la vidéo reprend au retour. Arrêt : Ipad2ScreenOff, IpadStop ou GNOME.
   --wait : attend que l'app passe en mode 2e écran (lancement à la main).
 
 PC -> iPad : [longueur u32][type u8][données]   1 = avcC (SPS/PPS), 2 = image, 3 = image clé (AVCC)

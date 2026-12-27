@@ -1,4 +1,4 @@
-"""Mise en page du dashboard : pages, cartes, mesures, thème. Réglée par l'app « iPad Screen Studio », gardée dans layout.json.
+"""Mise en page du dashboard : pages, cartes, mesures, thème. Réglée par l'app « Ipad2Screen Studio », gardée dans layout.json.
 Tout ce qui est inconnu ou impossible sur ce système est ignoré : un fichier abîmé ne doit jamais casser l'iPad."""
 import base64, io, os, re
 import providers

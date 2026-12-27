@@ -39,7 +39,7 @@ def path(sound):
     p = os.path.join(CACHE, "son-%s.mp3" % sound)
     if not os.path.exists(p):
         os.makedirs(CACHE, exist_ok=True)
-        with urllib.request.urlopen(urllib.request.Request(URL % sound, headers={"User-Agent": "ipad-screen"}), timeout=8) as r: data = r.read(2000000)
+        with urllib.request.urlopen(urllib.request.Request(URL % sound, headers={"User-Agent": "ipad2screen"}), timeout=8) as r: data = r.read(2000000)
         with open(p + ".tmp", "wb") as f: f.write(data)
         os.replace(p + ".tmp", p)
     return p

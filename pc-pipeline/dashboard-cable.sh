@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Dashboard 100% câble : tunnel USB + pousseur JSON vers l'app iPadScreen (port données, défaut 5902).
-# Sur l'iPad : ouvrir iPadScreen (mode Dashboard). Puis lancer ce script sur le PC.
+# Dashboard 100% câble : tunnel USB + pousseur JSON vers l'app Ipad2Screen (port données, défaut 5902).
+# Sur l'iPad : ouvrir Ipad2Screen (mode Dashboard). Puis lancer ce script sur le PC.
 set -euo pipefail
 PORT="${1:-5902}"
 DIR="$(cd "$(dirname "$0")" && pwd)"

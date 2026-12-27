@@ -1,4 +1,4 @@
-"""Petits services pour l'app de réglages (iPad Screen Studio). Une commande par lancement, réponse en JSON sur la sortie.
+"""Petits services pour l'app de réglages (Ipad2Screen Studio). Une commande par lancement, réponse en JSON sur la sortie.
 Les mots de passe arrivent par l'entrée standard et ne ressortent jamais : on peut seulement demander s'ils existent."""
 import base64, json, os, subprocess, sys, time, urllib.parse
 
@@ -112,17 +112,17 @@ def autostart(what):
         import winreg
         path = r"Software\Microsoft\Windows\CurrentVersion\Run"
         with winreg.OpenKey(winreg.HKEY_CURRENT_USER, path, 0, winreg.KEY_READ | winreg.KEY_SET_VALUE) as k:
-            if what == "on": winreg.SetValueEx(k, "iPad Screen", 0, winreg.REG_SZ, '"%s" "%s" --auto' % (_python("pythonw.exe"), LAUNCHER))
-            if what == "off":
-                try: winreg.DeleteValue(k, "iPad Screen")
+            if what == "on": winreg.SetValueEx(k, "Ipad2Screen", 0, winreg.REG_SZ, '"%s" "%s" --auto' % (_python("pythonw.exe"), LAUNCHER))
+            for old in ("iPad Screen", "Ipad2Screen") if what == "off" else ("iPad Screen",) if what == "on" else ():        # "iPad Screen" : nom jusqu'à la 1.2
+                try: winreg.DeleteValue(k, old)
                 except OSError: pass
-            try: winreg.QueryValueEx(k, "iPad Screen"); on = True
+            try: winreg.QueryValueEx(k, "Ipad2Screen"); on = True
             except OSError: on = False
     else:
-        f = os.path.join(os.environ.get("XDG_CONFIG_HOME") or os.path.expanduser("~/.config"), "autostart", "ipad-screen.desktop")
+        f = os.path.join(os.environ.get("XDG_CONFIG_HOME") or os.path.expanduser("~/.config"), "autostart", "ipad2screen.desktop")
         if what == "on":
             os.makedirs(os.path.dirname(f), exist_ok=True)
-            with open(f, "w") as o: o.write('[Desktop Entry]\nType=Application\nName=iPad Screen\nExec="%s"\n' % os.path.join(ROOT, "pc-pipeline", "dashboard-cable.sh"))
+            with open(f, "w") as o: o.write('[Desktop Entry]\nType=Application\nName=Ipad2Screen\nExec="%s"\n' % os.path.join(ROOT, "pc-pipeline", "dashboard-cable.sh"))
         if what == "off" and os.path.exists(f): os.remove(f)
         on = os.path.exists(f)
     say({"on": on})

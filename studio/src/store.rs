@@ -36,15 +36,15 @@ pub struct Store {
 
 pub fn data_dir() -> PathBuf {
     if cfg!(windows) { return PathBuf::from(env::var_os("APPDATA").unwrap_or_default()).join("ipad-screen") }
-    env::var_os("XDG_CONFIG_HOME").filter(|v| !v.is_empty()).map(PathBuf::from).unwrap_or_else(|| home_dir().join(".config")).join("ipad-screen")
+    env::var_os("XDG_CONFIG_HOME").filter(|v| !v.is_empty()).map(PathBuf::from).unwrap_or_else(|| home_dir().join(".config")).join("ipad2screen")
 }
 pub fn home_dir() -> PathBuf { PathBuf::from(env::var_os(if cfg!(windows) { "USERPROFILE" } else { "HOME" }).unwrap_or_default()) }
 
 /// Où est le dashboard : à côté du programme, plus haut (pendant le développement), ou à sa place habituelle.
 fn find_home() -> PathBuf {
-    let mut all: Vec<PathBuf> = env::var_os("IPAD_SCREEN_HOME").map(PathBuf::from).into_iter().collect();
+    let mut all: Vec<PathBuf> = env::var_os("IPAD2SCREEN_HOME").map(PathBuf::from).into_iter().collect();
     if let Ok(exe) = env::current_exe() { all.extend(exe.ancestors().skip(1).map(Path::to_path_buf)) }
-    all.push(if cfg!(windows) { PathBuf::from(env::var_os("LOCALAPPDATA").unwrap_or_default()).join("ipad-screen") } else { home_dir().join(".app/ipad-screen") });
+    all.push(if cfg!(windows) { PathBuf::from(env::var_os("LOCALAPPDATA").unwrap_or_default()).join("ipad-screen") } else { home_dir().join(".app/ipad2screen") });
     all.iter().find(|p| p.join("dashboard/studio.py").exists()).or(all.last()).cloned().unwrap_or_default()
 }
 
@@ -149,12 +149,12 @@ impl Store {
 
     // ---- Sauvegardes, export ----
 
-    pub fn bundle(&self) -> Value { json!({"ipad-screen": 1, "config": self.now.config, "buttons": self.now.buttons, "layout": self.now.layout}) }
+    pub fn bundle(&self) -> Value { json!({"ipad2screen": 1, "config": self.now.config, "buttons": self.now.buttons, "layout": self.now.layout}) }
 
     /// Remplace tout par un fichier exporté. Aucun mot de passe dedans : ils restent dans le coffre-fort de chaque PC.
     pub fn import(&mut self, path: &Path) -> Result<(), String> {
         let v = read(path).map_err(|e| e.to_string())?;
-        if v["ipad-screen"] != 1 || !v["config"].is_object() || !v["buttons"].is_array() { return Err("Ce n'est pas un export d'iPad Screen Studio".into()) }
+        if (v["ipad2screen"] != 1 && v["ipad-screen"] != 1) || !v["config"].is_object() || !v["buttons"].is_array() { return Err("Ce n'est pas un export d'Ipad2Screen Studio".into()) }
         self.backup("avant import");
         self.now = Settings { config: v["config"].clone(), buttons: v["buttons"].clone(), layout: v["layout"].clone() };
         self.now.tidy(); Ok(())

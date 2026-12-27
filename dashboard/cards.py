@@ -9,7 +9,7 @@ ACTIONS = {}                                              # appuis de la carte V
 
 def _get(url, limit=4000000):
     if not re.match(r"(https?|webcal)://", url): raise ValueError("adresse")
-    req = urllib.request.Request(re.sub("^webcal", "https", url), headers={"User-Agent": "ipad-screen"})
+    req = urllib.request.Request(re.sub("^webcal", "https", url), headers={"User-Agent": "ipad2screen"})
     with urllib.request.urlopen(req, timeout=12) as r: return r.read(limit)
 
 

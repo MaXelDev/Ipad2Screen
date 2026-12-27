@@ -5,6 +5,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export OPENSSL_CONF="$PWD/tools/legacy-ssl.cnf" SSHPASS="${IPAD_PW:-alpine}"
+# Le nom interne reste iPadScreen (dossier, identifiant) : la mise à jour remplace l'app déjà installée au lieu d'en ajouter une.
 APP=/Applications/iPadScreen.app P=2222
 C=(-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=15
    -o HostKeyAlgorithms=+ssh-rsa -o PubkeyAcceptedAlgorithms=+ssh-rsa
@@ -15,10 +16,10 @@ MODE="${1:-app}"
 if [ "$MODE" != shot ]; then python3 dashboard/build_embedded.py; fi
 if [ "$MODE" = app ]; then
   export THEOS="${THEOS:-$HOME/theos}"; export PATH="$THEOS/toolchain/linux/iphone/bin:$PATH"
-  if [ ! -d "$THEOS/sdks/iPhoneOS9.3.sdk" ]; then echo "Theos absent : app précompilée"; B=app/prebuilt/iPadScreen; else
-  make -C app/iPadScreen 2>&1 | grep -E 'error|\.m:[0-9:]+ warning' || true
-  B=$(find app/iPadScreen/.theos/obj -path '*iPadScreen.app/iPadScreen' -newer app/iPadScreen/Makefile | xargs -r ls -t | sed -n 1p)
-  [ -n "$B" ] && [ "$B" -nt app/iPadScreen/RootViewController.m ] || { echo "compilation échouée"; exit 1; }
+  if [ ! -d "$THEOS/sdks/iPhoneOS9.3.sdk" ]; then echo "Theos absent : app précompilée"; B=app/prebuilt/Ipad2Screen; else
+  make -C app/Ipad2Screen 2>&1 | grep -E 'error|\.m:[0-9:]+ warning' || true
+  B=$(find app/Ipad2Screen/.theos/obj -path '*iPadScreen.app/iPadScreen' -newer app/Ipad2Screen/Makefile | xargs -r ls -t | sed -n 1p)
+  [ -n "$B" ] && [ "$B" -nt app/Ipad2Screen/RootViewController.m ] || { echo "compilation échouée"; exit 1; }
   fi
 fi
 iproxy $P:22 >/dev/null 2>&1 </dev/null & IP=$!; trap 'kill $IP 2>/dev/null' EXIT; sleep 2
@@ -29,10 +30,10 @@ if [ "$MODE" = shot ]; then
   python3 -c 'import sys; from PIL import Image; i=Image.open(sys.argv[1]); i.height>i.width and i.rotate(90,expand=True).save(sys.argv[1])' "$2"; exit
 fi
 [ "$MODE" = page ] || ish "mkdir -p $APP"
-put app/iPadScreen/Resources/dashboard.html $APP/dashboard.html
+put app/Ipad2Screen/Resources/dashboard.html $APP/dashboard.html
 if [ "$MODE" = app ]; then
   ish 'command -v ldid >/dev/null' || { echo "il manque ldid sur l'iPad : Cydia > « Link Identity Editor »"; exit 1; }
-  for f in app/iPadScreen/Resources/{Info.plist,config.plist,Icon*.png}; do put "$f" "$APP/${f##*/}"; done
+  for f in app/Ipad2Screen/Resources/{Info.plist,config.plist,Icon*.png}; do put "$f" "$APP/${f##*/}"; done
   put "$B" $APP/iPadScreen.new
   put app/ent.plist /var/root/ent.plist
   ish "cd $APP && ldid -S/var/root/ent.plist iPadScreen.new && chmod 755 iPadScreen.new && mv iPadScreen.new iPadScreen && su mobile -c uicache"

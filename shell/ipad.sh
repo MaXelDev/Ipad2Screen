@@ -1,5 +1,5 @@
-# À charger depuis ~/.bashrc ou ~/.zshrc :  source ~/.app/ipad-screen/shell/ipad.sh
-IpadDash(){   mkdir -p ~/.cache; setsid -f "$HOME/.app/ipad-screen/pc-pipeline/dashboard-cable.sh" >~/.cache/ipaddash.log 2>&1; echo "dashboard lancé (journal : ~/.cache/ipaddash.log)"; }
-IpadScreen(){ mkdir -p ~/.cache; setsid -f "$HOME/.app/ipad-screen/pc-pipeline/second-screen.sh" >>~/.cache/ipadscreen.log 2>&1; echo "2e écran en attente de l'iPad (journal : ~/.cache/ipadscreen.log)"; }
-IpadScreenOff(){ pkill -f pc-pipeline/second_screen.py && echo "2e écran retiré" || echo "2e écran déjà arrêté"; }
+# À charger depuis ~/.bashrc ou ~/.zshrc :  source ~/.app/ipad2screen/shell/ipad.sh
+IpadDash(){   mkdir -p ~/.cache; setsid -f "$HOME/.app/ipad2screen/pc-pipeline/dashboard-cable.sh" >~/.cache/ipaddash.log 2>&1; echo "dashboard lancé (journal : ~/.cache/ipaddash.log)"; }
+Ipad2Screen(){ mkdir -p ~/.cache; setsid -f "$HOME/.app/ipad2screen/pc-pipeline/second-screen.sh" >>~/.cache/ipad2screen.log 2>&1; echo "2e écran en attente de l'iPad (journal : ~/.cache/ipad2screen.log)"; }
+Ipad2ScreenOff(){ pkill -f pc-pipeline/second_screen.py && echo "2e écran retiré" || echo "2e écran déjà arrêté"; }
 IpadStop(){   local p; for p in pc-pipeline/second-screen.sh pc-pipeline/dashboard-cable.sh pc-pipeline/second_screen.py dashboard/push_cable.py "iproxy 5901" "iproxy 5902"; do pkill -f "$p"; done; echo "iPad : tout est arrêté"; }

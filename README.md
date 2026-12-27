@@ -1,20 +1,22 @@
 <img src="docs/icon.png" width="128" align="right" alt="">
 
-# iPad Screen
+# Ipad2Screen
 
-Donner une seconde vie à un vieil iPad 2 : un **dashboard** du PC, par le câble USB, sans Mac et sans compte Apple. Sous **Windows** et sous **Fedora / GNOME** (avec en plus un 2e écran tactile). Tout se personnalise à la souris avec **iPad Screen Studio**.
+Donner une seconde vie à un vieil iPad 2 : un **dashboard** du PC, par le câble USB, sans Mac et sans compte Apple. Sous **Windows** et sous **Fedora / GNOME** (avec en plus un 2e écran tactile). Tout se personnalise à la souris avec **Ipad2Screen Studio**.
 
-**[Télécharger la dernière version](https://github.com/MaXelDev/ipad-screen/releases/latest)** : `iPadScreen-Setup-….exe` (Windows) ou `ipad-screen-…-linux.tar.gz` (Fedora).
+**[Télécharger la dernière version](https://github.com/MaXelDev/Ipad2Screen/releases/latest)** : `Ipad2Screen-Setup-….exe` (Windows) ou `ipad2screen-…-linux.tar.gz` (Fedora).
 
-![iPad Screen Studio](docs/studio.png)
-*iPad Screen Studio : on glisse les cartes sur l'aperçu, l'iPad suit en direct. Données inventées.*
+> Le projet s'appelait **iPad Screen** jusqu'à la version 1.2.0, dont les dossiers et les commandes portent encore l'ancien nom (`ipad-screen`, `IpadScreen`). La prochaine version les renomme toute seule et garde tes réglages.
+
+![Ipad2Screen Studio](docs/studio.png)
+*Ipad2Screen Studio : on glisse les cartes sur l'aperçu, l'iPad suit en direct. Données inventées.*
 
 ![Dashboard](docs/dashboard.png)
 *Aperçu généré sur PC avec des données inventées. Le rendu sur l'iPad diffère légèrement (police).*
 
 - **Dashboard** : heure, météo, musique en cours (avec commandes et volume), CPU, RAM, température, disque, réseau, et en option trams, tâches Notion, mails urgents, quota Claude et sessions Claude Code avec le cube de [Cube Hub](https://github.com/Harlo9/cube-hub).
 - **Boutons** : lancer des apps ou des commandes sur le PC, une ou plusieurs à la fois.
-- **[Studio](#ipad-screen-studio)** : pages, cartes, boutons, jeux, thème et services, sans toucher à un fichier.
+- **[Studio](#ipad2screen-studio)** : pages, cartes, boutons, jeux, thème et services, sans toucher à un fichier.
 - **Cartes au choix** : notes à cocher, agenda (.ics), prévisions, compte à rebours, minuteur, actus RSS, photos, courbes, programmes gourmands, volume par app, raccourcis, résultat d'une commande.
 - **Grande horloge** plein écran quand le PC est éteint ou débranché, ou en touchant l'heure (3 doigts pour revenir). Sur batterie sans PC : luminosité à 10 %, et veille automatique permise à 20 % de batterie.
 - **Batterie de l'iPad** dans la carte Horloge et sur la grande horloge (demande la dernière version de l'app iPad).
@@ -36,7 +38,7 @@ Donner une seconde vie à un vieil iPad 2 : un **dashboard** du PC, par le câbl
 | Jeux, raccourcis clavier | oui | non |
 | 2e écran tactile | non | oui |
 
-> **Toutes les valeurs du dépôt sont des exemples inventés** (position, identifiants, serveurs). Les tiennes restent hors du dépôt : `%APPDATA%\ipad-screen` (Windows) ou `~/.config/ipad-screen` (Fedora).
+> **Toutes les valeurs du dépôt sont des exemples inventés** (position, identifiants, serveurs). Les tiennes restent hors du dépôt : `%APPDATA%\ipad-screen` (Windows) ou `~/.config/ipad2screen` (Fedora).
 
 ## Testé sur
 iPad 2 Wi-Fi (`iPad2,1`), iOS 9.3.5, avec Fedora 44 / GNOME 50 (Wayland) et avec Windows 11 (64 bits, processeur et graphique Intel). D'autres iPad 32 bits, distributions ou cartes graphiques peuvent marcher, mais ce n'est pas vérifié. Le 2e écran a besoin de GNOME (Mutter) : il ne marche ni sous KDE ni sous Windows, qui ne sait pas créer d'écran virtuel sans pilote.
@@ -58,8 +60,8 @@ iPad 2 Wi-Fi (`iPad2,1`), iOS 9.3.5, avec Fedora 44 / GNOME 50 (Wayland) et avec
 
 ### 2. Partie PC : Windows
 1. Installe le service USB d'Apple, gratuit : **[Appareils Apple](https://apps.microsoft.com/detail/9np83lwlpz9k)** (Microsoft Store), ou dans un terminal `winget install Apple.AppleMobileDeviceSupport`. Avec l'app du Store, ouvre-la une fois.
-2. Télécharge `iPadScreen-Setup-….exe` dans les [releases](https://github.com/MaXelDev/ipad-screen/releases/latest) et lance-le. Pas de droits administrateur, Python est inclus.
-3. **L'installateur n'est pas signé** (un certificat coûte cher pour un projet perso) : Windows affiche « Windows a protégé votre ordinateur ». Clique sur **Informations complémentaires**, puis **Exécuter quand même**. Pour vérifier ton fichier, compare `Get-FileHash iPadScreen-Setup-….exe` (PowerShell) avec l'empreinte SHA-256 écrite dans la release.
+2. Télécharge `Ipad2Screen-Setup-….exe` dans les [releases](https://github.com/MaXelDev/Ipad2Screen/releases/latest) et lance-le. Pas de droits administrateur, Python est inclus.
+3. **L'installateur n'est pas signé** (un certificat coûte cher pour un projet perso) : Windows affiche « Windows a protégé votre ordinateur ». Clique sur **Informations complémentaires**, puis **Exécuter quand même**. Pour vérifier ton fichier, compare `Get-FileHash Ipad2Screen-Setup-….exe` (PowerShell) avec l'empreinte SHA-256 écrite dans la release.
 
 Tout s'installe dans `%LOCALAPPDATA%\ipad-screen`. Tes réglages sont dans `%APPDATA%\ipad-screen` et survivent aux mises à jour. Désinstallation : Paramètres > Applications.
 
@@ -69,20 +71,20 @@ sudo dnf install usbmuxd libusbmuxd-utils sshpass libsecret playerctl wireplumbe
   python3-gobject python3-pillow python3-psutil pipewire-gstreamer \
   gstreamer1-plugins-base gstreamer1-plugins-bad-free gstreamer1-plugin-openh264
 ```
-`gstreamer1-plugin-openh264` vient du dépôt `fedora-cisco-openh264`. Télécharge ensuite `ipad-screen-…-linux.tar.gz` dans les [releases](https://github.com/MaXelDev/ipad-screen/releases/latest) :
+`gstreamer1-plugin-openh264` vient du dépôt `fedora-cisco-openh264`. Télécharge ensuite `ipad2screen-…-linux.tar.gz` dans les [releases](https://github.com/MaXelDev/Ipad2Screen/releases/latest) :
 ```
-tar xf ipad-screen-*-linux.tar.gz && cd ipad-screen-*/
+tar xf ipad2screen-*-linux.tar.gz && cd ipad2screen-*/
 ./install.sh
-echo 'source ~/.app/ipad-screen/shell/ipad.sh' >> ~/.bashrc    # ou ~/.zshrc
+echo 'source ~/.app/ipad2screen/shell/ipad.sh' >> ~/.bashrc    # ou ~/.zshrc
 ```
-Ouvre ensuite un nouveau terminal. **iPad Screen Studio** apparaît dans les applications. L'archive de la release contient déjà le Studio compilé ; depuis le dépôt git, `install.sh` le compile lui-même s'il trouve Rust (`sudo dnf install cargo`), ou s'en passe avec `./install.sh --sans-studio`.
+Ouvre ensuite un nouveau terminal. **Ipad2Screen Studio** apparaît dans les applications. L'archive de la release contient déjà le Studio compilé ; depuis le dépôt git, `install.sh` le compile lui-même s'il trouve Rust (`sudo dnf install cargo`), ou s'en passe avec `./install.sh --sans-studio`.
 
-Tu avais une version avant la 1.2 ? Tes `config.json` et `buttons.json` sont recopiés tout seuls dans `~/.config/ipad-screen`.
+Tu avais une version avant la 1.2 ? Tes `config.json` et `buttons.json` sont recopiés tout seuls dans `~/.config/ipad2screen`.
 
 ### 3. Copier l'app sur l'iPad
 Branche l'iPad, déverrouille-le et touche « Se fier ». L'app est fournie déjà compilée (`app/prebuilt/`) : pas besoin de Mac ni de Theos.
 
-**Windows** : **iPad Screen Studio** > **Système** > **Installer sur l'iPad** (ou la case proposée à la fin de l'installation). La fenêtre propose d'abord de changer le mot de passe d'OpenSSH, connu de tous (`alpine`) : fais-le. Elle demande ensuite le mot de passe root et copie l'app.
+**Windows** : **Ipad2Screen Studio** > **Système** > **Installer sur l'iPad** (ou la case proposée à la fin de l'installation). La fenêtre propose d'abord de changer le mot de passe d'OpenSSH, connu de tous (`alpine`) : fais-le. Elle demande ensuite le mot de passe root et copie l'app.
 
 **Fedora** : change le mot de passe, puis copie l'app.
 ```
@@ -96,28 +98,28 @@ kill %1
 read -rs IPAD_PW && export IPAD_PW     # tape le mot de passe root, rien ne s'affiche
 app/deploy.sh
 ```
-Si l'icône **iPadScreen** n'apparaît pas, redémarre l'iPad. Une fois l'app installée, tu peux désinstaller OpenSSH : il ne sert qu'à la mettre à jour.
+Si l'icône **Ipad2Screen** n'apparaît pas, redémarre l'iPad. Une fois l'app installée, tu peux désinstaller OpenSSH : il ne sert qu'à la mettre à jour.
 
 ## Utilisation
 ### Windows
-Ouvre **iPadScreen** sur l'iPad, puis **iPad Screen** dans le menu Démarrer. Rien ne s'affiche sur le PC : tout est sur l'iPad. Le menu Démarrer contient aussi **Arrêter** et **iPad Screen Studio**. L'installateur propose de lancer le dashboard avec Windows.
+Ouvre **Ipad2Screen** sur l'iPad, puis **Ipad2Screen** dans le menu Démarrer. Rien ne s'affiche sur le PC : tout est sur l'iPad. Le menu Démarrer contient aussi **Arrêter** et **Ipad2Screen Studio**. L'installateur propose de lancer le dashboard avec Windows.
 
 ### Fedora
 | Commande | Effet |
 |---|---|
 | `IpadDash` | lance le dashboard (ouvre l'app sur l'iPad) |
 | `IpadStop` | arrête tout |
-| `IpadScreen` | 2e écran seul, sans le dashboard |
-| `IpadScreenOff` | retire le 2e écran, sans arrêter le dashboard |
+| `Ipad2Screen` | 2e écran seul, sans le dashboard |
+| `Ipad2ScreenOff` | retire le 2e écran, sans arrêter le dashboard |
 
 - Touche la tuile **2e écran** pour étendre le bureau. Règle sa position dans Paramètres > Écrans.
-- Touche avec **3 doigts** pour revenir au dashboard. L'écran reste actif côté PC : les fenêtres y sont encore au retour. Pour le retirer : `IpadScreenOff`.
+- Touche avec **3 doigts** pour revenir au dashboard. L'écran reste actif côté PC : les fenêtres y sont encore au retour. Pour le retirer : `Ipad2ScreenOff`.
 
 Au premier lancement, les cartes facultatives indiquent « Non configuré » :
 
 ![Première installation](docs/premiere-installation.png)
 
-## iPad Screen Studio
+## Ipad2Screen Studio
 L'app de réglages, en Rust, la même sous Windows et Linux. Chaque changement est enregistré tout seul et s'affiche sur l'iPad en moins de deux secondes. `Ctrl+Z` annule.
 
 - **Disposition** : glisse une carte de la liste vers l'iPad pour l'ajouter, dans l'iPad pour la déplacer, hors de l'iPad pour l'enlever. Clique dessus pour sa taille, son titre, sa couleur et ses options. Jusqu'à 9 pages, à partir de 7 modèles ; sur l'iPad, on change de page en glissant le doigt. Une page peut s'ouvrir toute seule quand un jeu se lance.
@@ -168,7 +170,7 @@ Le Studio suffit pour presque tout. Voici ce qu'il écrit dans `buttons.json`, r
 | `@media play`, `next`, `prev` | musique en cours |
 | `@volume +5`, `-5`, `mute` | volume général ; `@volume Discord.exe -10` (Linux : `@volume Discord -10`) pour une seule app |
 | `@mic` | coupe ou rétablit le micro partout (tuile rouge quand il est coupé) |
-| `@capture`, `@captures` | capture l'écran dans `Images\Captures iPad Screen` ; ouvre ce dossier |
+| `@capture`, `@captures` | capture l'écran dans `Images\Captures Ipad2Screen` ; ouvre ce dossier |
 | `@keys ctrl+shift+m` | raccourci clavier |
 | `@sound s-2` | bruitage |
 | `@lock` | verrouille le PC |
@@ -177,7 +179,7 @@ Le Studio suffit pour presque tout. Voici ce qu'il écrit dans `buttons.json`, r
 Plusieurs commandes : une liste, comme ci-dessus. Les champs `id`, `kind` et `icon` sont décrits dans le tableau suivant.
 
 ### Fedora
-Tout est dans `~/.config/ipad-screen/buttons.json`. Les commandes `@app`, `@open`, `@media`, `@volume`, `@mic`, `@capture`, `@captures`, `@lock` et `@page` marchent aussi. **Pas besoin de toucher à l'iPad** : le PC lui envoie les boutons et les logos.
+Tout est dans `~/.config/ipad2screen/buttons.json`. Les commandes `@app`, `@open`, `@media`, `@volume`, `@mic`, `@capture`, `@captures`, `@lock` et `@page` marchent aussi. **Pas besoin de toucher à l'iPad** : le PC lui envoie les boutons et les logos.
 
 **Une app**, affichée avec son logo :
 ```json
@@ -206,7 +208,7 @@ Pour un nouveau pictogramme, ajoute un tracé SVG à `ICON` dans `dashboard/app.
 Studio > **Services** fait tout cela. Dans `config.json`, laisse `null` pour ce que tu n'utilises pas. Exemple complet, **valeurs inventées** :
 ```json
 {
-  "secrets_service": "ipad-screen",
+  "secrets_service": "ipad2screen",
   "latitude": 48.8584,
   "longitude": 2.2945,
   "trams": {"stop_ids": [11111, 22222], "lines": ["T1", "T2"]},
@@ -221,7 +223,7 @@ Studio > **Services** fait tout cela. Dans `config.json`, laisse `null` pour ce 
 ```
 Les mots de passe ne vont **jamais** dans ce fichier, mais dans le trousseau du PC. La valeur est demandée sans s'afficher :
 ```
-secret-tool store --label="iPad Screen" service ipad-screen key notion_token
+secret-tool store --label="Ipad2Screen" service ipad2screen key notion_token
 ```
 Sous Windows, dans PowerShell (rangé dans le Gestionnaire d'identification) :
 ```
@@ -272,8 +274,8 @@ Sans Cube Hub, laisse `null` : le reste du dashboard fonctionne normalement.
 | `dashboard/` | page affichée, sources de données, pont avec l'iPad |
 | `pc-pipeline/` | 2e écran et lancement |
 | `app/` | app iPad (Objective-C) et installation |
-| `studio/` | iPad Screen Studio (Rust, egui) |
-| `shell/` | commandes `IpadDash`, `IpadScreen`, `IpadStop` |
+| `studio/` | Ipad2Screen Studio (Rust, egui) |
+| `shell/` | commandes `IpadDash`, `Ipad2Screen`, `IpadStop` |
 
 ## Dépannage
 | Problème | À vérifier |
@@ -281,7 +283,7 @@ Sans Cube Hub, laisse `null` : le reste du dashboard fonctionne normalement.
 | Windows : rien sur l'iPad | app ouverte ? Service « Apple Mobile Device Service » ou app Appareils Apple lancés ? Journal : `%APPDATA%\ipad-screen\ipaddash.log` |
 | Windows : capture refusée (tuile rouge) | le jeu est en plein écran exclusif : passe-le en « plein écran fenêtré » |
 | « en attente du PC » | `IpadDash` lancé ? iPad déverrouillé et branché ? Journal : `~/.cache/ipaddash.log` |
-| 2e écran bloqué sur « Connexion au PC… » | `~/.cache/ipadscreen.log`, et `gst-inspect-1.0 openh264enc` |
+| 2e écran bloqué sur « Connexion au PC… » | `~/.cache/ipad2screen.log`, et `gst-inspect-1.0 openh264enc` |
 | « SSH refusé » | OpenSSH installé ? `IPAD_PW` correct ? |
 | L'image saccade ou décroche | essaie un autre câble |
 | Un bouton devient vert mais rien ne s'ouvre | teste sa commande dans un terminal |
