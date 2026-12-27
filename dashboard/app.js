@@ -547,23 +547,25 @@
   var cur = null, x0, y0;
   document.addEventListener("touchstart", function (e) {
     if (e.touches.length >= 3) { zen = false; if (away) { snooze = Date.now() + 20000; } tick(); }      // sans PC : dashboard 20 s
-    x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; swipe = e.touches.length === 1 && !inside(e.target, "covers") ? [x0, y0] : null;
+    x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; swipe = null;
+    if (e.touches.length === 2) { swipe = {}; for (var n = 0; n < 2; n++) { swipe[e.touches[n].identifier] = [e.touches[n].clientX, e.touches[n].clientY]; } }
     if (night(new Date()) && +$("dim").style.opacity) { sun = Date.now() + 20000; tick(); }      // la nuit, toucher rallume 20 s
-    cur = target(e.target); if (!cur) { return; }
+    if (cur) { mark(cur, "on", false); cur = null; }
+    cur = e.touches.length === 1 ? target(e.target) : null; if (!cur) { return; }      // à plusieurs doigts : un geste, jamais un appui
     mark(cur, "on", true);
   }, false);
   document.addEventListener("touchmove", function (e) {
+    if (swipe) { e.preventDefault(); }
     if (cur && Math.abs(e.touches[0].clientX - x0) + Math.abs(e.touches[0].clientY - y0) > 30) { mark(cur, "on", false); cur = null; }
   }, false);
-  function inside(n, c) { while (n && n !== document) { if ((" " + n.className + " ").indexOf(" " + c + " ") >= 0) { return true; } n = n.parentNode; } return false; }
   document.addEventListener("touchend", function (e) {
-    var t = e.changedTouches && e.changedTouches[0], dx = swipe && t ? t.clientX - swipe[0] : 0;      // glisser à l'horizontale : changer de page
-    if (Math.abs(dx) > 110 && Math.abs(t.clientY - swipe[1]) < 70 && lay.pages.length > 1 && document.body.className.indexOf("huge") < 0) { swipe = null; if (cur) { mark(cur, "on", false); cur = null; } go(page + (dx < 0 ? 1 : -1)); return; }
+    var t = e.changedTouches && e.changedTouches[0], from = swipe && t && swipe[t.identifier], dx = from ? t.clientX - from[0] : 0;      // glisser 2 doigts à l'horizontale : changer de page
+    if (Math.abs(dx) > 110 && Math.abs(t.clientY - from[1]) < 70 && lay.pages.length > 1 && document.body.className.indexOf("huge") < 0) { swipe = null; if (cur) { mark(cur, "on", false); cur = null; } go(page + (dx < 0 ? 1 : -1)); return; }
     if (!cur) { return; }
     var el = cur; cur = null; e.preventDefault(); press(el);
     setTimeout(function () { mark(el, "on", false); }, 100);
   }, false);
-  document.addEventListener("touchcancel", function () { if (cur) { mark(cur, "on", false); cur = null; } }, false);
+  document.addEventListener("touchcancel", function () { swipe = null; if (cur) { mark(cur, "on", false); cur = null; } }, false);
   document.addEventListener("click", function (e) { var el = target(e.target); if (el) { press(el); } }, false);
 
   // Avant tout message du PC : la mise en page d'origine.

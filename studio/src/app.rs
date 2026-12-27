@@ -286,7 +286,7 @@ impl Studio {
 
     fn page_inspector(&mut self, ui: &mut Ui) {
         let n = self.store.now.layout["pages"].as_array().map_or(0, |l| l.len());
-        ui.label(RichText::new("Page").font(bold(18.0))); look::small(ui, "Clique sur une carte pour la régler. Sur l'iPad, on change de page en glissant le doigt.");
+        ui.label(RichText::new("Page").font(bold(18.0))); look::small(ui, "Clique sur une carte pour la régler. Sur l'iPad, on change de page en glissant 2 doigts.");
         let mut p = self.store.now.layout["pages"][self.page].clone(); let old = p.clone();
         look::label(ui, "NOM"); look::text(ui, &mut p, "name", "Nom de la page");
         ui.add_space(6.0);

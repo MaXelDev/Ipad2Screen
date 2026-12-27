@@ -122,7 +122,7 @@ Au premier lancement, les cartes facultatives indiquent « Non configuré » :
 ## Ipad2Screen Studio
 L'app de réglages, en Rust, la même sous Windows et Linux. Chaque changement est enregistré tout seul et s'affiche sur l'iPad en moins de deux secondes. `Ctrl+Z` annule.
 
-- **Disposition** : glisse une carte de la liste vers l'iPad pour l'ajouter, dans l'iPad pour la déplacer, hors de l'iPad pour l'enlever. Clique dessus pour sa taille, son titre, sa couleur et ses options. Jusqu'à 9 pages, à partir de 7 modèles ; sur l'iPad, on change de page en glissant le doigt. Une page peut s'ouvrir toute seule quand un jeu se lance.
+- **Disposition** : glisse une carte de la liste vers l'iPad pour l'ajouter, dans l'iPad pour la déplacer, hors de l'iPad pour l'enlever. Clique dessus pour sa taille, son titre, sa couleur et ses options. Jusqu'à 9 pages, à partir de 7 modèles ; sur l'iPad, on change de page en glissant 2 doigts. Une page peut s'ouvrir toute seule quand un jeu se lance.
 - **Boutons** : app, site, fichier, musique, volume, micro, capture, raccourci clavier, bruitage, page, commande… et plusieurs actions à la suite. Chaque bouton peut être limité à certaines pages.
 - **Jeux** (Windows) : ordre, jeux cachés, ajouts, dossiers, et tes propres images.
 - **Bruitages** : ajoute tes `.mp3` et `.wav` (sous Linux : `.ogg`, `.opus` et `.flac` aussi).
