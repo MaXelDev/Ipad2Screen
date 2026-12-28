@@ -77,6 +77,14 @@ def battery():
         except (OSError, ValueError): pass
     return None
 
+def charge():
+    """Charge de l'iPad branché ici : "fast", "slow", ou None si le système ne le dit pas (Windows)."""
+    import glob
+    for p in glob.glob("/sys/class/power_supply/apple_mfi_fastcharge*/charge_type"):
+        try: return "fast" if open(p).read().strip() == "Fast" else "slow"
+        except OSError: pass
+    return None
+
 def gpu():
     """Occupation d'une carte AMD, ou None (Intel et NVIDIA ne la donnent pas dans /sys)."""
     import glob

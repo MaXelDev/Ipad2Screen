@@ -177,7 +177,7 @@ impl Pen<'_> {
     }
 
     fn sounds(&mut self, x: f32, y: f32, w: f32) {
-        let l: Vec<Value> = self.get("sounds")["list"].as_array().into_iter().flatten().map(|b| json!({"label": b["label"], "icon": "music"})).collect();
+        let l: Vec<Value> = self.get("sounds")["list"].as_array().into_iter().flatten().filter(|b| b["off"] != true && b["gone"] != true).map(|b| json!({"label": b["label"], "icon": "music"})).collect();
         if l.is_empty() { self.empty(x, y, w, "music", "Tes sons s'affichent quand\nle dashboard est lancé") } else { self.tiles(&l, x, y, w, 105.0) }
     }
 

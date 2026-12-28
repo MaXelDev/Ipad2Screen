@@ -168,7 +168,7 @@ def wanted():
 
 
 def fast():
-    out, (names, _, mine, _) = {}, wanted()
+    out, (names, _, mine, _) = {"charge": server.charge()}, wanted()
     for k, fn in [(k, FAST[k]) for k in names] + [("x-" + c["id"], lambda c=c: cards.FAST[c["type"]](c)) for c in mine]:
         try: out[k] = fn()
         except Exception as e: print(k, ":", type(e).__name__); out[k] = None
@@ -259,6 +259,7 @@ class Link:
             with self.lock: self.sent.clear()
             self.hello(); WAKE.set(); return
         if self.studio and aid == "reload": WAKE.set(); return
+        if self.studio and aid == "sync-sounds": discord_rpc.resync(); return
         box = re.fullmatch(r"k-([a-z0-9-]+)-(\d+)", aid)     # case d'une note
         if box and box[1] in LAYOUT["cards"]:
             if cards.toggle(LAYOUT["cards"][box[1]], int(box[2])): self.send({"ack": aid}, force=True); WAKE.set()
@@ -355,9 +356,9 @@ def main():
     sys.stdout.reconfigure(line_buffering=True)
     if not WIN: signal.signal(signal.SIGUSR1, shot)
     settings(); workers()
+    sounds.start()                      # avant Discord : la liste gardée évite de la redemander
     if providers.CFG.get("discord_client_id"):
         discord_rpc.start(providers.CFG["discord_client_id"], lambda: providers.secret("discord_client_secret"), providers.CFG.get("secrets_service") or "ipad-screen", WAKE.set)
-    sounds.start()
     for f in (cable, studio_door): threading.Thread(target=f, daemon=True).start()
     while True:                         # mesures et relecture des réglages, dans le fil principal
         if not ACTIVE.wait(2): refresh_settings(); continue

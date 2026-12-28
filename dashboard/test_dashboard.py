@@ -157,8 +157,18 @@ over = []
 def go():
     try: D.Session(D.Pipe(), "1", None, None, lambda: None).run()
     except D.Closed: over.append(1)
+B.start(); assert D.sounds == []
 threading.Thread(target=go, daemon=True).start()
 until(lambda: D.state.get("users") and D.state["users"][0]["talk"]); assert D.state["channel"] == "Mine" and [u["mute"] for u in D.state["users"]] == [False, True]
 assert linux.run("@discord mute"); until(lambda: D.state["mute"]); assert not linux.run("@discord autre")
 assert B.state()["to"] == "all" and B.listing()[-1]["label"] == "Serveur" and linux.run("@sound s-55"); until(lambda: over); assert calls[-1] == ("PLAY_SOUNDBOARD_SOUND", {"guild_id": "9", "sound_id": "55"}) and len(played) == 2
+# sons de serveurs gardés : toujours là au redémarrage, redemandés seulement sur demande
+D.sounds = []; B.start(); assert D.sounds[0]["sound_id"] == "55" and B.listing()[-1]["label"] == "Serveur"
+providers.CFG["sounds_hidden"] = ["s-55", "s-1"]; assert [x["id"] for x in B.listing() if x.get("off")] == ["s-1", "s-55"] and len(B.listing()) == 8 and "s-1" in B._known; del providers.CFG["sounds_hidden"]      # cachés, mais toujours jouables par un bouton
+providers.CFG["sounds_names"] = {"s-55": "Klaxon"}; assert (B.listing()[-1]["label"], B.listing()[-1]["name"]) == ("Klaxon", "Serveur") and "name" not in B.listing()[0]; del providers.CFG["sounds_names"]
+providers.CFG.update(sounds_order=["s-55", "inconnu", "s-4"], sounds_deleted=["s-2"]); l = B.listing(); assert [x["id"] for x in l][:3] == ["s-55", "s-4", "s-2"] and [x["id"] for x in l if x.get("gone")] == ["s-2"]; providers.CFG.update(sounds_order="x", sounds_deleted=None); assert len(B.listing()) == 8 and B.listing()[0]["id"] == "s-2"; del providers.CFG["sounds_order"], providers.CFG["sounds_deleted"]
+s = D.Session(None, "1", None, None, None); asked = []; s.ask = lambda c, *a, **k: asked.append(c) or {"soundboard_sounds": []}
+s.fetch(); assert asked and D.sounds                 # réponse vide : on garde
+D.set_state(status="ok"); D.resync(); assert D._todo.get(timeout=1) == "sounds"
+assert p.fast()["charge"] in ("fast", "slow", None)      # vitesse de charge : None si le système ne la donne pas
 print("OK")

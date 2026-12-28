@@ -3,7 +3,7 @@
 use crate::{app::{IMAGES, Section, Studio, describe}, look::{self, AMBER, CYAN, FIELD, GREEN, LINE, MUTED, RED, TEXT, VIOLET, bold, font, plain, primary, section, small}, model::{self, ACTIONS, Action, IDEAS, PRESETS, s}, preview};
 use eframe::egui::{self, Align2, Color32, Frame, Margin, Rect, RichText, Sense, Stroke, StrokeKind, TextEdit, Ui, pos2, vec2};
 use serde_json::{Value, json};
-use std::{fs, path::{Path, PathBuf}, time::{Duration, Instant}};
+use std::{fs, path::Path, time::{Duration, Instant}};
 
 fn strings(v: &Value) -> Vec<String> { v.as_array().into_iter().flatten().filter_map(|x| x.as_str().map(String::from)).collect() }
 /// Comme `art.plain()` côté Python : le nom d'un jeu sans espaces ni accents particuliers.
@@ -123,7 +123,7 @@ impl Studio {
             Action::Keys(k) => { field(ui, k, "ctrl+shift+m"); small(ui, "ctrl, shift, alt, win, puis une touche : a, f5, espace, entrée… séparés par +"); }
             Action::Sound(id) => {
                 let l = self.eng.data.get("sounds").map(|d| d["list"].clone()).unwrap_or(Value::Null); let name = l.as_array().and_then(|l| l.iter().find(|x| x["id"] == id.as_str())).map_or(id.clone(), |x| s(x, "label").into());
-                egui::ComboBox::from_id_salt((key, "son")).width(200.0).selected_text(name).show_ui(ui, |ui| for x in l.as_array().into_iter().flatten() { ui.selectable_value(id, s(x, "id").to_string(), s(x, "label")); });
+                egui::ComboBox::from_id_salt((key, "son")).width(200.0).selected_text(name).show_ui(ui, |ui| for x in l.as_array().into_iter().flatten().filter(|x| x["gone"] != true) { ui.selectable_value(id, s(x, "id").to_string(), s(x, "label")); });
             }
             Action::Discord(d) => { look::choices(ui, d, &[("mute".into(), "Micro Discord"), ("deaf".into(), "Casque Discord")]); }
             Action::Shell(c) => { field(ui, c, "commande"); small(ui, "Exécutée telle quelle sur ce PC."); }
@@ -232,27 +232,77 @@ impl Studio {
     // ---- Bruitages ----
 
     fn sounds_section(&mut self, ui: &mut Ui) {
-        look::title(ui, "Bruitages", "En vocal avec Discord relié, tout le salon les entend. Sinon, seulement ce PC.");
-        let dir = self.store.dir.join("sons");
-        section(ui, "Tes sons", |ui| {
-            let mut l: Vec<PathBuf> = fs::read_dir(&dir).into_iter().flatten().flatten().map(|f| f.path()).filter(|p| p.extension().is_some_and(|e| SOUNDS.iter().any(|k| e.eq_ignore_ascii_case(k)))).collect(); l.sort();
-            if l.is_empty() { small(ui, "Aucun pour l'instant. Ajoute des fichiers audio, courts de préférence."); }
-            for p in l {
-                let name = p.file_name().unwrap_or_default().to_string_lossy().into_owned();
-                ui.horizontal(|ui| {
-                    if self.eng.on && self.art.button(ui, "play", "Écouter", GREEN).clicked() { self.eng.press(&format!("s-f-{}", sound_id(&name))) }
-                    ui.label(file_name(&name)); ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| if self.confirm(ui, &name, "Supprimer") { if let Err(e) = fs::remove_file(&p) { self.fail(e.to_string()) } });
+        look::title(ui, "Bruitages", "Range-les, renomme-les, cache-les ou supprime-les : l'iPad suit.");
+        let (d, dir) = (self.eng.data.get("sounds").cloned().unwrap_or(Value::Null), self.store.dir.join("sons"));
+        let c = &self.store.now.config; let mut names = if c["sounds_names"].is_object() { c["sounds_names"].clone() } else { json!({}) };
+        let [mut order, mut hidden, mut gone] = ["sounds_order", "sounds_hidden", "sounds_deleted"].map(|k| strings(&c[k])); let before = (order.clone(), hidden.clone(), gone.clone(), names.clone());
+        let mut list = d["list"].as_array().cloned().unwrap_or_default(); list.sort_by_key(|x| order.iter().position(|o| o == s(x, "id")).unwrap_or(usize::MAX));
+        let (out, shown): (Vec<Value>, Vec<Value>) = list.into_iter().partition(|x| gone.iter().any(|g| g == s(x, "id")));
+        let origin = |x: &Value| s(x, if x["name"].is_string() { "name" } else { "label" }).to_string();
+        let called = |x: &Value, n: &Value| n[s(x, "id")].as_str().map_or_else(|| origin(x), str::to_string);
+        if let Some(p) = self.take("sound") {
+            let to = dir.join(Path::new(&p).file_name().unwrap_or_default()); let id = format!("s-f-{}", sound_id(&to.file_name().unwrap_or_default().to_string_lossy())); let back = gone.contains(&id);
+            match fs::create_dir_all(&dir).and_then(|_| if to.exists() && !back { Err(std::io::Error::other("Un son porte déjà ce nom")) } else { fs::copy(&p, &to).map(|_| ()) }) { Ok(()) => { gone.retain(|g| *g != id); self.say("Son ajouté"); self.eng.press("reload") } Err(e) => self.fail(e.to_string()) }
+        }
+        section(ui, "", |ui| {
+            ui.horizontal_wrapped(|ui| {
+                if primary(ui, "+ Ajouter un son").clicked() { self.browse("sound", "Sons", SOUNDS) }
+                if d["sync"] == true && plain(ui, "Reprendre les sons de Discord").on_hover_text("Après un ajout ou un retrait sur un de tes serveurs").clicked() { self.eng.press("sync-sounds"); self.say("Sons redemandés à Discord") }
+                if !order.is_empty() && plain(ui, "Ordre d'origine").clicked() { order.clear() }
+            });
+            if shown.is_empty() { small(ui, if self.eng.on { "Aucun son, ou aucune page n'a la carte Bruitages." } else { "Lance le dashboard pour voir tes sons." }); return }
+            small(ui, "Clique sur un son pour l'écouter, glisse-le pour le déplacer. Les sons barrés d'un œil ne sont pas sur l'iPad.");
+            small(ui, match s(&d, "to") { "all" => "Tu es en vocal : si tu cliques, tout le salon entend.", "linked" => "En vocal sur Discord, tout le salon entend (sauf tes propres fichiers). Là, c'est joué sur ce PC.", _ => "Joués sur ce PC. Relie Discord dans Services pour les partager." });
+            ui.add_space(4.0); let mut moved = None; let gap = 8.0; let cols = ((ui.available_width() + gap) / 300.0).floor().max(1.0); let w = (ui.available_width() + gap) / cols - gap;
+            for line in shown.chunks(cols as usize) { ui.horizontal(|ui| { ui.spacing_mut().item_spacing.x = gap; for x in line {
+                let (id, name) = (s(x, "id"), called(x, &names)); let off = hidden.iter().any(|h| h == id);
+                let (r, _) = ui.allocate_exact_size(vec2(w, 44.0), Sense::hover()); let body = Rect::from_min_max(r.min, pos2(r.right() - 114.0, r.bottom()));
+                let zone = ui.interact(r, ui.scope_id().with(("cible", id)), Sense::hover());
+                let over = zone.dnd_hover_payload::<String>().is_some_and(|p| *p != id);
+                if let Some(p) = zone.dnd_release_payload::<String>() { moved = Some((p.to_string(), id.to_string())) }
+                ui.painter().rect(r, 11.0, FIELD, Stroke::new(if over { 2.0 } else { 1.0 }, if over { VIOLET } else { LINE }), StrokeKind::Inside);
+                if self.drafts.get("sound-id").is_some_and(|d| d == id) {
+                    let edit = TextEdit::singleline(self.drafts.entry("sound-name".into()).or_default()).id(egui::Id::unique("sound-name")).hint_text(origin(x)).char_limit(40).margin(Margin::symmetric(8, 5));
+                    let e = ui.put(Rect::from_min_max(pos2(r.left() + 6.0, r.top() + 7.0), pos2(body.right() - 2.0, r.bottom() - 7.0)), edit);
+                    if e.lost_focus() {      // Entrée ou clic ailleurs : garder ; Échap : annuler ; vide : nom d'origine
+                        self.drafts.remove("sound-id"); let t = self.drafts.remove("sound-name").unwrap_or_default(); let t = t.trim();
+                        if !ui.input(|i| i.key_pressed(egui::Key::Escape)) { if t.is_empty() || t == origin(x) { model::remove(&mut names, id) } else { names[id] = t.into() } }
+                    }
+                } else {
+                    let b = ui.interact(body, ui.scope_id().with(("son", id)), Sense::click_and_drag()); b.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, format!("Écouter {name}")));
+                    let color = if off { MUTED.gamma_multiply(0.6) } else { TEXT };
+                    self.art.icon(ui, if off { "eyeoff" } else { "music" }, pos2(r.left() + 22.0, r.center().y), 17.0, if off { color } else { VIOLET }); look::line(ui.painter(), pos2(r.left() + 40.0, r.center().y), Align2::LEFT_CENTER, &name, bold(13.5), color, body.width() - 44.0);
+                    if b.clicked() { self.eng.press(id) }
+                    if b.dragged() && let Some(p) = ui.ctx().pointer_latest_pos() { ui.ctx().layer_painter(egui::LayerId::new(egui::Order::Tooltip, b.id)).text(p + vec2(14.0, 0.0), Align2::LEFT_CENTER, &name, bold(14.0), VIOLET); }
+                    b.dnd_set_drag_payload(id.to_string()); b.on_hover_cursor(egui::CursorIcon::Grab);
+                }
+                let mut bar = ui.new_child(egui::UiBuilder::new().max_rect(Rect::from_min_max(pos2(body.right(), r.top() + 2.0), r.max)).id_salt(id));
+                bar.horizontal(|ui| {
+                    ui.spacing_mut().item_spacing.x = 4.0;
+                    if self.art.button(ui, "pencil", &format!("Renommer {name}"), MUTED).clicked() { self.drafts.insert("sound-id".into(), id.into()); self.drafts.insert("sound-name".into(), name.clone()); ui.memory_mut(|m| m.request_focus(egui::Id::unique("sound-name"))) }
+                    if off { if self.art.button(ui, "eye", &format!("Afficher {name}"), GREEN).clicked() { hidden.retain(|h| h != id) } } else if self.art.button(ui, "eyeoff", &format!("Cacher {name}"), MUTED).clicked() { hidden.push(id.into()) }
+                    if self.art.button(ui, "trash", &format!("Supprimer {name}"), RED).clicked() { gone.push(id.into()) }
                 });
+            } }); }
+            if let Some((from, to)) = moved {
+                let mut ids: Vec<String> = shown.iter().map(|x| s(x, "id").into()).collect(); let at = |v: &[String], i: &str| v.iter().position(|x| x == i);
+                if let (Some(a), Some(b)) = (at(&ids, &from), at(&ids, &to)) && a != b { let x = ids.remove(a); ids.insert(b, x); order = ids }
             }
-            if let Some(p) = self.take("sound") { let to = dir.join(Path::new(&p).file_name().unwrap_or_default()); match fs::create_dir_all(&dir).and_then(|_| if to.exists() { Err(std::io::Error::other("Un son porte déjà ce nom")) } else { fs::copy(&p, &to).map(|_| ()) }) { Ok(()) => { self.say("Son ajouté"); self.eng.press("reload") } Err(e) => self.fail(e.to_string()) } }
-            if primary(ui, "+ Ajouter un son").clicked() { self.browse("sound", "Sons", SOUNDS) }
-        });
-        section(ui, "Tous les sons sur l'iPad", |ui| {
-            let d = self.eng.data.get("sounds").cloned().unwrap_or(Value::Null);
-            small(ui, match s(&d, "to") { "all" => "Tu es en vocal : si tu cliques, tout le salon entend.", "linked" => "Discord est relié, tu n'es pas en vocal : joués sur ce PC.", _ => "Joués sur ce PC. Relie Discord dans Services pour les partager." });
-            ui.horizontal_wrapped(|ui| for x in d["list"].as_array().into_iter().flatten() { if plain(ui, s(x, "label")).clicked() { self.eng.press(s(x, "id")) } });
             small(ui, "Pour en faire un bouton : Boutons → + → action « Bruitage ».");
         });
+        if !out.is_empty() { egui::CollapsingHeader::new(format!("Supprimés ({})", out.len())).id_salt("sons-supprimes").show(ui, |ui| ui.horizontal_wrapped(|ui| for x in &out {
+            let (id, name) = (s(x, "id"), called(x, &names));
+            if plain(ui, &format!("Remettre {name}")).clicked() { gone.retain(|g| g != id) }
+            // tes propres fichiers : seuls à pouvoir être effacés pour de bon
+            if let Some(f) = id.strip_prefix("s-f-") && self.confirm(ui, id, "Effacer le fichier") {
+                let mut done = true;
+                for p in fs::read_dir(&dir).into_iter().flatten().flatten().map(|e| e.path()).filter(|p| p.file_name().is_some_and(|n| sound_id(&n.to_string_lossy()) == f)) { if let Err(e) = fs::remove_file(&p) { done = false; self.fail(e.to_string()) } }
+                if done { gone.retain(|g| g != id); self.eng.press("reload") }
+            }
+        })); }
+        let c = &mut self.store.now.config;
+        for (key, new, old) in [("sounds_order", order, before.0), ("sounds_hidden", hidden, before.1), ("sounds_deleted", gone, before.2)] { if new != old { c[key] = json!(new) } }
+        if names != before.3 { c["sounds_names"] = names }
     }
 
     // ---- Thème ----

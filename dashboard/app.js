@@ -87,7 +87,7 @@
   function tick() {
     var d = new Date(), h = d.getHours(), age = (d - (lastData || born)) / 1000;
     var lost = age > 12, big = zen || (lost && d > snooze);
-    if (lost !== away) { away = lost; if (window.__CABLE__) { send(lost ? "away" : "back"); } }      // l'app baisse la luminosité sur batterie
+    if (lost !== away) { away = lost; battery(); if (window.__CABLE__) { send(lost ? "away" : "back"); } }      // l'app baisse la luminosité sur batterie
     if (lost && big && shown === d.getMinutes()) { return; }      // sur batterie : ne redessiner qu'une fois par minute
     shown = lost && big ? d.getMinutes() : -1;
     if (lay && lay.clock.h12) { h = h % 12 || 12; }
@@ -105,6 +105,7 @@
   }
 
   var render = {
+    charge: function (c) { charge = c; battery(); },      // "fast" / "slow", lu par le PC
     stats: function (s) {
       txt("s-host", s.host.split(".")[0]);
       txt("s-cpu", Math.round(s.cpu)); ring("m-cpu", s.cpu);
@@ -228,9 +229,9 @@
     },
     ping: function (p) { txt("s-ping", p.ms == null ? "hors ligne" : p.ms + " ms"); txt("s-pingv", p.ms == null ? "--" : p.ms); ring("m-ping", p.ms == null ? 0 : p.ms / 2); heat("st-ping", p.ms == null || p.ms > 120); },
     sounds: function (v) {
-      var h = "", i, b;
+      var h = "", i, b, n = 0;
       mark($("game"), "hassnd", true);
-      for (i = 0; i < v.list.length; i++) { b = v.list[i]; h += '<div class="vx btn" role="button" data-cmd="' + esc(b.id) + '"><svg viewBox="0 0 24 24"><g class="st">' + (SND[b.icon] || ICON.music) + "</g></svg><span>" + esc(b.label) + "</span></div>"; }
+      for (i = 0; i < v.list.length && n < 40; i++) { b = v.list[i]; if (b.off || b.gone) { continue; } n++; h += '<div class="vx btn" role="button" data-cmd="' + esc(b.id) + '"><svg viewBox="0 0 24 24"><g class="st">' + (SND[b.icon] || ICON.music) + "</g></svg><span>" + esc(b.label) + "</span></div>"; }
       $("v-list").innerHTML = $("s-list").innerHTML = h;
       i = { all: "En vocal : tout le salon entend.", linked: "Toi seul entends. En vocal sur Discord, tout le salon entendra.", me: "Toi seul entends. Pour tes amis : relie Discord dans Ipad2Screen Studio." }[v.to];
       txt("v-note", i); txt("s-note", i);
@@ -512,11 +513,14 @@
   };
 
   // L'app native intercepte ipadcmd://<id> et transmet au PC.
-  window.battery = function (pct, plugged) {      // appelée par l'app iPad, même sans PC
+  var bat = null, charge = null;
+  window.battery = function (pct, plugged) {      // appelée par l'app iPad, même sans PC ; sans argument : redessiner
+    if (pct == null) { if (!bat) { return; } pct = bat[0]; plugged = bat[1]; }
+    bat = [pct, plugged];
     var l = document.querySelectorAll(".bat"), i;      // carte Horloge et grande horloge
     for (i = 0; i < l.length; i++) {
       l[i].innerHTML = '<svg viewBox="0 0 26 12"><rect class="shell" x=".5" y=".5" width="22" height="11" rx="3"/><path d="M24 4v4q1.5-.5 1.5-2T24 4z"/><rect class="in" x="2" y="2" width="' + 19 * pct / 100 +
-        '" height="8" rx="1.5"/>' + (plugged ? '<path class="plug" d="M13 1L7.5 7H11l-1 4 5.5-6H12z"/>' : "") + "</svg>" + pct + " %";
+        '" height="8" rx="1.5"/>' + (plugged ? '<path class="plug" d="M13 1L7.5 7H11l-1 4 5.5-6H12z"/>' : "") + "</svg>" + pct + " %" + (plugged && charge && !away ? " · " + charge : "");
       mark(l[i], "plugged", plugged); mark(l[i], "low", !plugged && pct <= 20);
     }
   };

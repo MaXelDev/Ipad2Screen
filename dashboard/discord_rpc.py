@@ -5,7 +5,7 @@ import json, os, queue, select, socket, struct, threading, time, urllib.error, u
 if os.name == "nt": import ctypes, msvcrt
 
 SCOPES, REDIRECT = ["rpc", "rpc.voice.read", "rpc.voice.write"], "http://localhost"
-sounds = []                        # soundboard des serveurs
+sounds, keep = [], lambda l: None    # soundboard des serveurs, gardé par sounds.py d'une fois sur l'autre
 state = {"status": "off"}          # off, closed (Discord fermé), auth (à accepter dans Discord), refused, ok
 _todo, _changed = queue.Queue(), lambda: None
 
@@ -125,10 +125,15 @@ class Session:
         self.settings(self.ask("GET_VOICE_SETTINGS"))
         for e in ("VOICE_SETTINGS_UPDATE", "VOICE_CHANNEL_SELECT"): self.ask("SUBSCRIBE", evt=e)
         self.enter()
+        if not sounds: self.fetch()
+
+    def fetch(self):
+        """Sons des serveurs : la première fois, puis seulement à la demande (Studio)."""
         global sounds
-        try:
-            d = self.ask("GET_SOUNDBOARD_SOUNDS"); sounds = d if isinstance(d, list) else d.get("soundboard_sounds", d.get("sounds", []))
-        except PermissionError as e: print("Discord, bruitages :", e)
+        try: d = self.ask("GET_SOUNDBOARD_SOUNDS")
+        except (PermissionError, TimeoutError) as e: print("Discord, bruitages :", type(e).__name__, e); return
+        new = d if isinstance(d, list) else d.get("soundboard_sounds", d.get("sounds", []))
+        if new: sounds = new; keep(new); _changed()
 
     def settings(self, d): self.voice.update({k: bool(d[k]) for k in ("mute", "deaf") if k in d})
 
@@ -171,6 +176,7 @@ class Session:
             if m: self.event(m); self.publish(); continue
             try: k = _todo.get(timeout=.08)
             except queue.Empty: continue
+            if k == "sounds": self.fetch(); continue
             if isinstance(k, tuple): cmd, args = "PLAY_SOUNDBOARD_SOUND", {"guild_id": k[1], "sound_id": k[0]}
             else: cmd, args = "SET_VOICE_SETTINGS", {k: not self.voice.get(k)}; self.settings(args); self.publish()
             self.p.send(1, {"cmd": cmd, "args": args, "nonce": str(uuid.uuid4())})      # sans attendre : Discord oublie parfois de répondre
@@ -199,6 +205,10 @@ def set_state(**new):
 def toggle(what):
     if state["status"] != "ok" or what not in ("mute", "deaf"): return False
     _todo.put(what); return True
+
+
+def resync():
+    if state["status"] == "ok": _todo.put("sounds")
 
 
 def play(sound, guild):

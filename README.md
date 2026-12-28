@@ -19,7 +19,7 @@ Donner une seconde vie à un vieil iPad 2 : un **dashboard** du PC, par le câbl
 - **[Studio](#ipad2screen-studio)** : pages, cartes, boutons, jeux, thème et services, sans toucher à un fichier.
 - **Cartes au choix** : notes à cocher, agenda (.ics), prévisions, compte à rebours, minuteur, actus RSS, photos, courbes, programmes gourmands, volume par app, raccourcis, résultat d'une commande.
 - **Grande horloge** plein écran quand le PC est éteint ou débranché, ou en touchant l'heure (3 doigts pour revenir). Sur batterie sans PC : luminosité à 10 %, et veille automatique permise à 20 % de batterie.
-- **Batterie de l'iPad** dans la carte Horloge et sur la grande horloge (demande la dernière version de l'app iPad).
+- **Batterie de l'iPad** dans la carte Horloge et sur la grande horloge, avec la vitesse de charge sous Linux (« fast » ou « slow ») (demande la dernière version de l'app iPad).
 - **Jeux** (Windows) : jeux installés avec leur pochette, jeu en cours en plein cadran avec son fond animé, temps de partie et courbes CPU / GPU / température, avec les bruitages dans un onglet.
 - **Discord et bruitages** : salon vocal, qui parle, micro et casque, volume de chaque app, sons de Discord, de tes serveurs et les tiens.
 - **2e écran (Fedora / GNOME)** : moniteur supplémentaire en 1024×768, jusqu'à 60 images/s, avec le toucher.
@@ -138,7 +138,7 @@ Le Studio ne fait qu'écrire trois fichiers, que l'on peut aussi modifier à la 
 Cartes **Discord**, **Bruitages** et **Volumes** du Studio, ou la page toute prête **Vocal**.
 
 - **Discord** : ouvert ou fermé, en vocal ou non, volume de Discord seul. Pour voir qui est dans le salon et qui parle, et couper micro et casque dans Discord : **Studio** > **Services** > **Relier Discord**, et suis les étapes (2 minutes, gratuit).
-- **Bruitages** : corne de brume, ba dum tss, trombone, coin-coin, grillons, applaudissements. Avec Discord relié et en vocal, ils passent par le soundboard de Discord : tout le salon entend, et les sons de tes serveurs apparaissent aussi. Sinon, toi seul entends. Ajoute les tiens (`.mp3`, `.wav`) depuis le Studio, ou dans le dossier `sons` de tes réglages : ceux-là se jouent sur le PC seulement.
+- **Bruitages** : corne de brume, ba dum tss, trombone, coin-coin, grillons, applaudissements. Avec Discord relié et en vocal, ils passent par le soundboard de Discord : tout le salon entend, et les sons de tes serveurs apparaissent aussi. Ils sont gardés sur le PC, même Discord fermé ; après un ajout sur un serveur : **Studio** > **Bruitages** > **Reprendre les sons de Discord**. Dans la même page : glisse un son pour le déplacer, le crayon le renomme (vide = nom d'origine), l'œil le cache sur l'iPad, la corbeille le supprime (à remettre depuis « Supprimés » ; rien n'est effacé sur Discord). Sinon, toi seul entends. Ajoute les tiens (`.mp3`, `.wav`) depuis le Studio, ou dans le dossier `sons` de tes réglages : ceux-là se jouent sur le PC seulement.
 
 ## Jeux (Windows)
 La carte **Jeux** est là d'office.

@@ -116,6 +116,10 @@ D.state = {"status": "ok", "channel": None}; assert B.state()["to"] == "linked" 
 assert win.run("@sound s-2") and win.run("@sound s-f-mon-rire-mp3") and not win.run("@sound s-999") and played[0] == "son2" and played[1].endswith("Mon Rire.mp3")
 D.state = {"status": "ok", "channel": "Mine"}; assert B.state()["to"] == "all" and B.play("s-2") and D._todo.get_nowait() == ("2", "0") and len(played) == 2
 
+# un son fini est refermé, sinon Windows refuse d'effacer le fichier
+import queue; mci = []; B._play = queue.Queue(); B._ogg = lambda p: False; B._mci = lambda c: mci.append(c) or ("stopped" if "status" in c else "")
+threading.Thread(target=B._player, daemon=True).start(); B._play.put("x.mp3"); until(lambda: mci[-2:] == ["status bruit mode", "close bruit"])
+
 # utilisation de Claude : vraies valeurs seulement, réglages des autres respectés
 import claude_usage as U
 U.SETTINGS = os.path.join(tempfile.mkdtemp(), "settings.json")

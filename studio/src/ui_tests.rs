@@ -117,10 +117,29 @@ fn theme_presets_and_services() {
 }
 
 #[test]
+fn sounds_are_hidden_renamed_moved_and_deleted() {
+    let mut h = studio("sounds"); fake(me(&mut h)); me(&mut h).section = Section::Sounds; h.run_steps(2);
+    let cfg = |h: &mut Harness<'static, Option<Studio>>, k: &str| me(h).store.now.config[k].clone();
+    h.get_by_label("Cacher Bravo").click(); h.run_steps(2); assert_eq!(cfg(&mut h, "sounds_hidden"), json!(["s-4"])); assert!(h.query_by_label("Cacher Bravo").is_none());
+    h.get_by_label("Afficher Bravo").click(); h.run_steps(2); assert_eq!(cfg(&mut h, "sounds_hidden"), json!([]));
+    // déplacer : Bravo prend la place de Coin-coin
+    let (a, b) = (h.get_by_label("Écouter Bravo").rect().center(), h.get_by_label("Écouter Coin-coin").rect().center()); mouse(&mut h, a, b);
+    assert_eq!(cfg(&mut h, "sounds_order"), json!(["s-4", "s-1"])); assert_eq!(h.get_by_label("Écouter Bravo").rect().center(), b);
+    // supprimer, puis remettre ; Ctrl+Z marche aussi
+    h.get_by_label("Supprimer Coin-coin").click(); h.run_steps(2); assert_eq!(cfg(&mut h, "sounds_deleted"), json!(["s-1"])); assert!(h.query_by_label("Écouter Coin-coin").is_none());
+    h.get_by_label("Supprimés (1)").click(); h.run_steps(30); h.get_by_label("Remettre Coin-coin").click(); h.run_steps(2); assert_eq!(cfg(&mut h, "sounds_deleted"), json!([]));
+    // renommer : Entrée garde, Échap annule, vide = nom d'origine
+    let mut rename = |from: &str, to: &str, key| { h.get_by_label(&format!("Renommer {from}")).click(); h.run_steps(2); h.key_press_modifiers(egui::Modifiers::COMMAND, egui::Key::A); h.key_press(egui::Key::Backspace); h.run_steps(1); if !to.is_empty() { h.input_mut().events.push(egui::Event::Text(to.into())); h.run_steps(1) } h.key_press(key); h.run_steps(3); cfg(&mut h, "sounds_names") };
+    assert_eq!(rename("Bravo", "Clap clap", egui::Key::Enter), json!({"s-4": "Clap clap"}));
+    assert_eq!(rename("Clap clap", "Non", egui::Key::Escape), json!({"s-4": "Clap clap"}));
+    assert_eq!(rename("Clap clap", "", egui::Key::Enter), json!({}));
+}
+
+#[test]
 fn pictures() {
     let Some(out) = std::env::var_os("IPAD_STUDIO_SHOTS").map(PathBuf::from) else { return };
     fs::create_dir_all(&out).unwrap(); let mut h = studio("shots"); fake(me(&mut h));
-    for (sec, name, _) in SECTIONS { let st = me(&mut h); st.section = *sec; fake(st); if *sec == Section::Layout { st.sel = Some(("bottom".into(), 0)) } h.run_steps(8); h.render().unwrap().save(out.join(format!("{}.png", crate::model::slug(name)))).unwrap() }
+    for (sec, name, _) in SECTIONS { let st = me(&mut h); st.section = *sec; fake(st); if *sec == Section::Layout { st.sel = Some(("bottom".into(), 0)) } h.run_steps(8); fake(me(&mut h)); h.run_steps(2); h.render().unwrap().save(out.join(format!("{}.png", crate::model::slug(name)))).unwrap() }
     let st = me(&mut h); st.section = Section::Layout; st.sel = None; for t in 1..crate::model::TEMPLATES.len() - 1 { let st = me(&mut h); st.page = crate::model::add_page(&mut st.store.now.layout, &crate::model::TEMPLATES[t]); fake(st); h.run_steps(8); h.render().unwrap().save(out.join(format!("page-{t}.png"))).unwrap() }
     // images du README
     for (n, sec, theme) in [("studio", Section::Layout, 1), ("studio-theme", Section::Theme, 2)] {
