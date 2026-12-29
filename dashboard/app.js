@@ -207,8 +207,9 @@
       $("deck").innerHTML = h; if (h ? $("deck").style.display : !$("deck").style.display) { size(); }
     },
     cube: function (c) {
-      var h = "", i, o, cls = { done: "done1" };
-      mark($("claude"), "withcube", true);
+      var h = "", i, o, cls = { done: "done1" }, card = $("claude");
+      mark(card, "withcube", true); mark(card, "btn", c.open);
+      if (c.open) { card.setAttribute("data-cmd", "cube"); } else { card.removeAttribute("data-cmd"); }      // appui : ouvre Cube Hub sur le PC
       $("cube").className = "cube " + (cls[c.status] || c.status);
       txt("c-name", c.name); txt("c-label", c.label); txt("c-sub", c.sub);
       for (i = 0; i < c.others.length; i++) {
@@ -505,7 +506,7 @@
       if (k.slice(0, 2) === "x-") { extra[k.slice(2)] = snap[k]; try { fill(k.slice(2)); } catch (x) { if (window.console) { console.error(k + " : " + x); } } continue; }
       if (!snap.hasOwnProperty(k) || !render[k]) { continue; }
       if (k === "quota") { render.quota(snap[k] || {}); continue; }
-      if (k === "cube" && snap[k] && snap[k].off) { mark($("claude"), "withcube", false); continue; }
+      if (k === "cube" && snap[k] && snap[k].off) { mark($("claude"), "withcube", false); mark($("claude"), "btn", false); $("claude").removeAttribute("data-cmd"); continue; }
       if (snap[k] && snap[k].off) { if (FAIL[k]) { empty(FAIL[k], "Non configuré<br>voir Ipad2Screen Studio"); } continue; }
       if (snap[k] && snap[k].error) { if (FAIL[k]) { empty(FAIL[k], "Service injoignable<br>nouvel essai dans 30 s"); } continue; }
       try { render[k](snap[k]); } catch (e) { if (window.console) { console.error(k + " : " + e); } }

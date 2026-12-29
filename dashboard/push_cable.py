@@ -264,7 +264,7 @@ class Link:
         if box and box[1] in LAYOUT["cards"]:
             if cards.toggle(LAYOUT["cards"][box[1]], int(box[2])): self.send({"ack": aid}, force=True); WAKE.set()
             return
-        cmd = SCREEN if aid == "screen" and not WIN else ACTIONS.get(aid) or cards.ACTIONS.get(aid) or voice.ACTIONS_DISCORD.get(aid) or (
+        cmd = SCREEN if aid == "screen" and not WIN else ACTIONS.get(aid) or (cube.action() if aid == "cube" else None) or cards.ACTIONS.get(aid) or voice.ACTIONS_DISCORD.get(aid) or (
             "@sound " + aid if aid.startswith("s-") else WIN and games.ACTIONS.get(aid))   # « screen » : l'app passe en 2e écran, lancer l'émetteur
         if self.studio and re.fullmatch(r"page-\d", aid): cmd = "@page " + aid[5:]
         if not cmd:

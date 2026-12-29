@@ -83,7 +83,8 @@ import importlib, cube
 for m in [m for m in sys.modules if m.split(".")[0] == "cubehub"]: del sys.modules[m]
 sys.path[:] = [d for d in sys.path if d != cube.ROOT]
 providers.CFG["cube_hub"] = "/dossier/absent"; importlib.reload(cube)
-assert cube.state() == cube.sprite() == providers.OFF
+assert cube.state() == cube.sprite() == providers.OFF and cube.action() is None
+cube.ROOT = "/x"; assert cube.action().endswith(".OpenHub"); cube.ROOT = ""      # appui sur la carte Claude
 f.close(); b.close(); assert l.dead.wait(2)
 
 # porte du Studio : sans le bon jeton, rien ; avec, il reçoit tout et peut changer de page

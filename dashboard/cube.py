@@ -11,6 +11,13 @@ if ROOT:
     except Exception as e:          # Cube Hub supprimé, déplacé ou modifié : le reste du dashboard continue
         print("Cube Hub introuvable, cube désactivé :", type(e).__name__); ROOT = ""
 
+# appui sur la carte Claude : ouvre la fenêtre de Cube Hub (D-Bus le lance s'il est fermé). shortcut: Linux seulement, à compléter pour Cube Hub Windows
+OPEN = "gdbus call --session -d io.github.CubeHub -o /io/github/CubeHub -m io.github.CubeHub.OpenHub"
+
+
+def action(): return OPEN if ROOT and not providers.WIN else None
+
+
 _tok = {}       # transcript -> (taille, jetons)
 
 
@@ -41,12 +48,12 @@ def state():
             if n.endswith(".json"): files.append(json.loads((d / n).read_text(encoding="utf-8")))
         except (OSError, ValueError): pass          # fichier en cours d'écriture : prochain passage
     f, rest = pick(files, now)
-    if not f: return {"status": "asleep", "name": "Cube Hub", "label": "aucune session", "sub": "", "others": []}
+    if not f: return {"status": "asleep", "name": "Cube Hub", "label": "aucune session", "sub": "", "others": [], "open": bool(action())}
     s, t = S.Session.from_snapshot(S.Snapshot(f)), _tokens(f.get("transcriptPath"))
     others = [S.Session.from_snapshot(S.Snapshot(o)) for o in rest]
     return {"status": s.status, "name": s.project_name, "label": C.LONG_LABEL[s.status],
             "sub": S.format_duration(s.started_at, now) + (" · " + S.format_tokens(t) if t else ""),
-            "others": [{"name": o.project_name, "status": o.status, "label": C.SHORT_LABEL[o.status]} for o in others[:2]]}
+            "others": [{"name": o.project_name, "status": o.status, "label": C.SHORT_LABEL[o.status]} for o in others[:2]], "open": bool(action())}
 
 
 def sprite(h=72):
