@@ -1,3 +1,243 @@
 {
-  "mail.no_subject": "(no subject)"
+  "date.days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+  "date.days_short": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+  "date.months": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+  "date.full": "{weekday}, {month} {day}",
+  "date.day_and_month": "{month} {day}",
+  "date.numeric": "{month}/{day}",
+
+  "unit.kilobytes": "{value} KB",
+  "unit.megabytes": "{value} MB",
+  "unit.gigabytes": "{value} GB",
+  "unit.percent": "{value}%",
+
+  "number.decimal_mark": ".",
+  "text.and": " and ",
+  "page.numbered": "Page {number}",
+
+  "status.pc_disconnected": "PC disconnected",
+  "status.live": "live",
+  "status.waiting_for_pc": "waiting for PC…",
+  "status.connecting": "connecting…",
+  "status.touch_to_return": "Tap with 3 fingers to go back to the dashboard",
+
+  "clock.enlarge": "Enlarge the clock",
+
+  "weather.feels_like": "feels like {temperature}°",
+  "weather.today": "Today",
+  "weather.humidity_and_wind": "hum. {humidity}%\nwind {wind} km/h",
+
+  "media.untitled": "Untitled",
+  "media.nothing_playing": "Nothing playing",
+  "media.start_music": "Start some music on the PC",
+  "media.previous": "Previous",
+  "media.play_or_pause": "Play or pause",
+  "media.next": "Next",
+  "media.volume_down": "Volume down",
+  "media.mute": "Mute",
+  "media.volume_up": "Volume up",
+
+  "trams.at_platform": "now",
+  "trams.none": "No trams listed",
+
+  "notion.none": "Nothing planned",
+  "notion.exam_today": "Exam: {title} · today",
+  "notion.exam_in_days": "Exam: {title} · {days}d",
+
+  "mail.none": "No urgent mail",
+  "mail.unreachable": "{names} unreachable",
+  "mail.no_subject": "(no subject)",
+
+  "claude.session": "Session",
+  "claude.week": "Week",
+  "claude.usage_unavailable": "usage unavailable",
+  "claude.not_set_up": "not set up",
+  "claude.waiting_for_message": "waiting for a message to Claude",
+  "claude.unavailable": "unavailable",
+  "claude.resets_at": "resets at {time}",
+  "claude.resets_on": "resets on {date}",
+  "claude.was_reset": "reset",
+  "claude.last_seen": "seen {when}",
+  "claude.no_session": "no session",
+  "claude.status_line_taken": "Claude Code already has a status line, so nothing changed.",
+  "claude.nothing_to_remove": "nothing to remove",
+  "claude.done": "done",
+
+  "mic.on": "Mic",
+  "mic.muted": "Mic muted",
+
+  "network.offline": "offline",
+
+  "sounds.heard_by_channel": "In voice: the whole channel hears it.",
+  "sounds.heard_by_you_until_voice": "Only you hear it. In a Discord voice channel, everyone will.",
+  "sounds.heard_by_you": "Only you hear it. For your friends: link Discord in Ipad2Screen Studio.",
+  "sounds.air_horn": "PHAAAA",
+  "sounds.ba_dum_tss": "Ba dum tss",
+  "sounds.trombone": "Trombone",
+  "sounds.quack": "Quack",
+  "sounds.crickets": "Crickets",
+  "sounds.applause": "Applause",
+
+  "games.none": "No games found. Add yours in Ipad2Screen Studio.",
+  "games.tab_playing": "PLAYING",
+  "games.today": "today",
+  "games.yesterday": "yesterday",
+  "games.days_ago": "{days} d ago",
+  "games.months_ago": "{months} mo ago",
+  "games.singleplayer": "Singleplayer",
+  "games.multiplayer": "Multiplayer",
+  "games.steam_game": "Steam game",
+  "games.starting": "Starting…",
+  "games.launcher_open": "{launcher} is open",
+
+  "discord.in_voice": "in voice",
+  "discord.open": "open",
+  "discord.closed": "Discord is closed",
+  "discord.open_it": "Open",
+  "discord.you_are_in_voice": "You are in voice",
+  "discord.not_in_voice": "Not in voice",
+  "discord.user_deafened": "deafened",
+  "discord.user_muted": "muted",
+  "discord.mute_mic": "Mute mic",
+  "discord.deafen": "Deafen",
+  "discord.volume_down": "Discord volume down",
+  "discord.volume_up": "Discord volume up",
+  "discord.call": "Call",
+  "discord.accept_request": "Accept the request\nin Discord on the PC",
+  "discord.redirect_missing": "Add http://localhost\nin OAuth2 > Redirects,\nthen restart Ipad2Screen",
+  "discord.owned_by_team": "The Discord app must\nbelong to your account,\nnot to a team (Link Discord)",
+  "discord.refused": "Refused by Discord\nsee the log on the PC",
+  "discord.not_a_client_id": "This isn't a Client ID. It's a long string of digits.",
+  "discord.secret_missing": "The Client Secret is missing.",
+  "discord.id_or_secret_refused": "Discord refused this ID or this secret ({code}).",
+  "discord.application_owned_by_team": "This application belongs to a team. Discord only accepts ones from your own account, so make another with Personal as the owner.",
+
+  "card.games.title": "MY GAMES",
+
+  "card.discord.title": "DISCORD",
+
+  "card.sounds.title": "SOUNDS",
+
+  "card.claude.title": "CLAUDE",
+
+  "card.trams.title": "TRAMS",
+
+  "card.notion.title": "TODAY",
+
+  "card.mail.title": "URGENT MAIL",
+
+  "card.note.title": "NOTE",
+
+  "card.agenda.title": "CALENDAR",
+
+  "card.weather.title": "WEATHER",
+
+  "card.countdown.title": "COUNTDOWN",
+
+  "card.timer.title": "TIMER",
+
+  "card.rss.title": "NEWS",
+
+  "card.graph.title": "GRAPHS",
+
+  "card.procs.title": "PROGRAMS",
+
+  "card.mixer.title": "VOLUMES",
+
+  "card.launcher.title": "SHORTCUTS",
+
+  "card.command.title": "COMMAND",
+
+  "card.cpu.title": "CPU",
+
+  "card.ram.title": "RAM",
+
+  "card.temp.title": "TEMP",
+
+  "card.gpu.title": "GPU",
+
+  "card.disk.title": "DISK",
+
+  "card.net.title": "NETWORK",
+
+  "card.ping.title": "PING",
+
+  "card.battery.title": "BATTERY",
+
+  "card.gauge.title": "GAUGE",
+  "card.to_do_in_studio": "{what}\nin Ipad2Screen Studio",
+  "card.unavailable": "Unavailable\nretrying soon",
+
+  "note.empty": "Empty note",
+  "agenda.all_day": "all day",
+  "agenda.none": "Nothing planned",
+  "agenda.untitled": "(untitled)",
+  "agenda.paste_link": "Paste your calendar link",
+  "agenda.today": "today",
+  "agenda.tomorrow": "tomorrow",
+  "agenda.weekday_and_day": "{weekday} {day}",
+  "rss.none": "No headlines",
+  "mixer.muted": "muted",
+  "mixer.volume_down": "Volume down",
+  "mixer.volume_up": "Volume up",
+  "mixer.none": "No app is playing sound",
+  "command.write_yours": "Write your command",
+  "photo.choose": "Choose a picture or a folder",
+  "countdown.days_left": "{days}d",
+  "countdown.today": "Today",
+  "countdown.none": "No upcoming dates",
+  "timer.work": "Focus",
+  "timer.rest": "Break",
+  "timer.restart": "Restart",
+  "timer.start_or_pause": "Start or pause",
+  "timer.skip": "Skip",
+
+  "service.not_set_up": "Not set up\nsee Ipad2Screen Studio",
+  "service.unreachable": "Service unreachable\nretrying in 30 s",
+  "battery.charging_fast": "fast",
+  "battery.charging_slow": "slow",
+
+  "cable.looking_for_ipad": "looking for the iPad",
+  "cable.app_closed_or_unplugged": "app closed on the iPad, or iPad unplugged",
+  "usb.device_unplugged": "device unplugged",
+  "usb.app_closed": "app closed on the iPad",
+  "usb.service_too_old": "Apple's USB service is too old",
+  "usb.service_not_running": "Apple's USB service is missing or stopped",
+  "usb.service_hung_up": "Apple's USB service hung up",
+  "usb.no_ipad": "no iPad plugged in",
+  "usb.refused": "refused by the USB service ({code})",
+
+  "windows.already_running": "The dashboard is already running.\nTo restart it: “Ipad2Screen - Arrêter”, then “Ipad2Screen”.",
+  "windows.settings_invalid": "{path}: invalid JSON.\n{error}",
+  "windows.usb_service_missing": "Apple's USB service is missing or stopped. Install “Apple Devices” (free, Microsoft Store), open it once, then plug in the iPad.\n\nOpen the Store page?",
+  "windows.stopped_on_error": "The dashboard stopped on an error. Log:\n{log}",
+  "windows.press_enter_to_close": "Press Enter to close",
+  "windows.type_secret": "{name} (nothing shows as you type): ",
+  "windows.secret_saved": "saved",
+  "windows.secret_not_saved": "nothing saved",
+  "windows.discord_steps": "To see your voice channel and play sounds in it, Discord asks for an application in your name (free, 2 minutes).\n\n 1. Discord's page opens: click “New Application”, give it a name, confirm.\n    If it asks for an owner (Team), choose “Personal”: Discord refuses applications that belong to a team.\n 2. “OAuth2” menu: under “Redirects”, click “Add Redirect”, type  http://localhost\n    then the green “Save Changes” button at the bottom. Reload the page: the address should still be there.\n 3. On that same page, copy the “Client ID”, then click “Reset Secret” and copy the “Client Secret”.\n",
+  "windows.discord_open_page": "Press Enter to open the page",
+  "windows.discord_type_id": "Client ID: ",
+  "windows.discord_not_an_id": "This isn't a Client ID (a long string of digits).",
+  "windows.discord_type_secret": "Client Secret (nothing shows, paste then press Enter): ",
+  "windows.discord_not_saved": "Nothing saved.",
+  "windows.discord_saved": "Saved. The dashboard is restarting: accept the request that will appear in Discord.",
+  "windows.ssh_missing": "ssh is missing: Settings > System > Optional features > OpenSSH Client",
+  "windows.ipad_unreachable": "iPad unreachable: {reason}",
+  "windows.openssh_missing": "OpenSSH isn't installed or isn't running (Cydia > OpenSSH)",
+  "windows.ldid_missing": "ldid is missing on the iPad: Cydia > Link Identity Editor",
+  "windows.password_is_known": "OpenSSH comes with a password everyone knows: alpine",
+  "windows.change_password": "Change it now (recommended, only once)? [y/N] ",
+  "windows.yes": "y",
+  "windows.type_passwords": "Type the current password, then the new one twice for root, then twice for mobile.",
+  "windows.copying_app": "Copying the app. The iPad's root password:",
+  "windows.app_installed": "app installed",
+  "windows.install_done": "Done.",
+  "windows.install_failed": "It failed, but nothing is broken: fix it, then try again.",
+
+  "button.second_screen": "Second screen",
+
+  "template.game.name": "Game",
+
+  "template.work.name": "Work"
 }

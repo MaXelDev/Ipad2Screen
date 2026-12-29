@@ -173,7 +173,7 @@ s.fetch(); assert asked and D.sounds                 # réponse vide : on garde
 D.set_state(status="ok"); D.resync(); assert D._todo.get(timeout=1) == "sounds"
 assert p.fast()["charge"] in ("fast", "slow", None)      # vitesse de charge : None si le système ne la donne pas
 # textes : mêmes noms et mêmes {valeurs} dans chaque langue ; aucun nom inconnu, oublié ou inutile dans le code
-import glob, lang, re
+import build_embedded, glob, lang, re
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."); read = lambda f: open(os.path.join(ROOT, f), encoding="utf-8").read()
 TEXTS = {c: json.loads(read("lang/%s.json" % c)) for c in lang.languages()}; FR = TEXTS["fr"]
 shape = lambda t: len(t) if isinstance(t, list) else set(re.findall(r"\{(\w*)\}", t)) if t else None
@@ -183,5 +183,14 @@ for c, t in TEXTS.items():
 code = "".join(read(f) for g in ("dashboard/*.py", "dashboard/app.js", "dashboard/index.html", "windows/*.py") for f in glob.glob(g, root_dir=ROOT) if "test" not in f)
 used = {k for k in re.findall(r'["{]([a-z]+(?:\.\w+)+)["}]', code) if k.split(".")[0] in {k.split(".")[0] for k in FR} and not k.endswith((".py", ".json", ".exe"))}
 assert used == FR.keys(), "noms absents de lang/, ou inutilisés : %s" % sorted(used ^ FR.keys())
-assert lang.use("en") and lang.tr("mail.no_subject") == "(no subject)" and lang.use("xx") and lang.code() == "fr" and lang.tr("inconnu") == "inconnu"
+pages = {}
+for c in TEXTS: lang.use(c); pages[c] = build_embedded.build()[0]; assert "{{" not in pages[c] and '<html lang="%s">' % c in pages[c]
+assert len(set(pages.values())) == len(TEXTS) and not lang.use(c) and lang.use("xx") == (c != "fr") and lang.code() == "fr" and lang.tr("games.days_ago", days=3) == "il y a 3 j"
+# langue changée dans le Studio : l'iPad reçoit sa nouvelle page, pas le Studio
+class Seen:
+    def __init__(self, studio): self.studio, self.got = studio, []
+    def raw(self, line): self.got.append(line)
+ipad, studio, before = Seen(False), Seen(True), p.PAGE; p.LINKS.extend((ipad, studio))
+write("buttons", "[]"); write("layout", "{}"); write("config", json.dumps({**providers.CFG, "lang": "en"})); assert p.settings() and lang.tr("button.second_screen") == "Second screen" and p.PAGE != before and (ipad.got, studio.got) == ([p.PAGE], [])
+write("config", json.dumps({**providers.CFG, "lang": "fr"})); assert p.settings() and p.PAGE == before and len(ipad.got) == 2; p.LINKS.remove(ipad); p.LINKS.remove(studio)
 print("OK")
