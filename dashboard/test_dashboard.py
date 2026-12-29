@@ -180,7 +180,8 @@ shape = lambda t: len(t) if isinstance(t, list) else set(re.findall(r"\{(\w*)\}"
 for c, t in TEXTS.items():
     assert t.keys() == FR.keys(), "lang/%s.json, en trop ou manquants : %s" % (c, sorted(t.keys() ^ FR.keys()))
     assert not [k for k in FR if shape(t[k]) != shape(FR[k])], "lang/%s.json, valeurs différentes : %s" % (c, [k for k in FR if shape(t[k]) != shape(FR[k])])
-code = "".join(read(f) for g in ("dashboard/*.py", "dashboard/app.js", "dashboard/index.html", "windows/*.py") for f in glob.glob(g, root_dir=ROOT) if "test" not in f)
+    assert "lang/%s.json" % c in read("studio/src/lang.rs"), c + " n'est pas proposée dans le Studio"
+code = "".join(read(f) for g in ("dashboard/*.py", "dashboard/app.js", "dashboard/index.html", "windows/*.py", "studio/src/*.rs") for f in glob.glob(g, root_dir=ROOT) if "test" not in f)
 used = {k for k in re.findall(r'["{]([a-z]+(?:\.\w+)+)["}]', code) if k.split(".")[0] in {k.split(".")[0] for k in FR} and not k.endswith((".py", ".json", ".exe"))}
 assert used == FR.keys(), "noms absents de lang/, ou inutilisés : %s" % sorted(used ^ FR.keys())
 pages = {}

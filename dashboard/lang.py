@@ -1,7 +1,7 @@
 """Textes affichés, dans la langue choisie : "lang" dans config.json, le français par défaut.
-Un fichier par langue dans lang/. Chaque texte y porte un nom, ses valeurs aussi :
+Un fichier par langue dans lang/, le même pour l'iPad et pour le Studio. Chaque texte y porte un nom, ses valeurs aussi :
 tr("games.days_ago", days=3) donne « il y a 3 j ». Le journal, lui, reste en français.
-Nouvelle langue : copier lang/fr.json et traduire."""
+Nouvelle langue : copier lang/fr.json, traduire, puis l'ajouter à LANGS dans studio/src/lang.rs."""
 import json, os
 
 FOLDER = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "lang")
