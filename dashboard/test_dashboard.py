@@ -172,4 +172,16 @@ s = D.Session(None, "1", None, None, None); asked = []; s.ask = lambda c, *a, **
 s.fetch(); assert asked and D.sounds                 # réponse vide : on garde
 D.set_state(status="ok"); D.resync(); assert D._todo.get(timeout=1) == "sounds"
 assert p.fast()["charge"] in ("fast", "slow", None)      # vitesse de charge : None si le système ne la donne pas
+# textes : mêmes noms et mêmes {valeurs} dans chaque langue ; aucun nom inconnu, oublié ou inutile dans le code
+import glob, lang, re
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."); read = lambda f: open(os.path.join(ROOT, f), encoding="utf-8").read()
+TEXTS = {c: json.loads(read("lang/%s.json" % c)) for c in lang.languages()}; FR = TEXTS["fr"]
+shape = lambda t: len(t) if isinstance(t, list) else set(re.findall(r"\{(\w*)\}", t)) if t else None
+for c, t in TEXTS.items():
+    assert t.keys() == FR.keys(), "lang/%s.json, en trop ou manquants : %s" % (c, sorted(t.keys() ^ FR.keys()))
+    assert not [k for k in FR if shape(t[k]) != shape(FR[k])], "lang/%s.json, valeurs différentes : %s" % (c, [k for k in FR if shape(t[k]) != shape(FR[k])])
+code = "".join(read(f) for g in ("dashboard/*.py", "dashboard/app.js", "dashboard/index.html", "windows/*.py") for f in glob.glob(g, root_dir=ROOT) if "test" not in f)
+used = {k for k in re.findall(r'["{]([a-z]+(?:\.\w+)+)["}]', code) if k.split(".")[0] in {k.split(".")[0] for k in FR} and not k.endswith((".py", ".json", ".exe"))}
+assert used == FR.keys(), "noms absents de lang/, ou inutilisés : %s" % sorted(used ^ FR.keys())
+assert lang.use("en") and lang.tr("mail.no_subject") == "(no subject)" and lang.use("xx") and lang.code() == "fr" and lang.tr("inconnu") == "inconnu"
 print("OK")
