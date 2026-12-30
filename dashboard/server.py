@@ -78,7 +78,7 @@ def battery():
     return None
 
 def charge():
-    """Charge de l'iPad branché ici : "fast", "slow", ou None si le système ne le dit pas (Windows)."""
+    """Charge de l'iPad branché ici : "fast", "slow", ou None si le système ne le dit pas (Windows : ipad_power.py)."""
     import glob
     for p in glob.glob("/sys/class/power_supply/apple_mfi_fastcharge*/charge_type"):
         try: return "fast" if open(p).read().strip() == "Fast" else "slow"

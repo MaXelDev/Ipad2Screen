@@ -12,7 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import build_embedded, cards, claude_usage, cube, discord_rpc, layout, providers, server, sounds  # server.stats() lit /proc ; providers pour le reste
 WIN, system = providers.WIN, providers.system
-if WIN: import games, usbmux, win
+if WIN: import games, ipad_power, usbmux, win
 voice = games if WIN else system                          # Discord sans configuration : ouvert, en vocal, volume
 
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].isdigit() else 5902
@@ -168,7 +168,7 @@ def wanted():
 
 
 def fast():
-    out, (names, _, mine, _) = {"charge": server.charge()}, wanted()
+    out, (names, _, mine, _) = {"charge": ipad_power.speed if WIN else server.charge()}, wanted()
     for k, fn in [(k, FAST[k]) for k in names] + [("x-" + c["id"], lambda c=c: cards.FAST[c["type"]](c)) for c in mine]:
         try: out[k] = fn()
         except Exception as e: print(k, ":", type(e).__name__); out[k] = None
@@ -359,6 +359,7 @@ def main():
     sounds.start()                      # avant Discord : la liste gardée évite de la redemander
     if providers.CFG.get("discord_client_id"):
         discord_rpc.start(providers.CFG["discord_client_id"], lambda: providers.secret("discord_client_secret"), providers.CFG.get("secrets_service") or "ipad-screen", WAKE.set)
+    if WIN: ipad_power.start(WAKE.set)
     for f in (cable, studio_door): threading.Thread(target=f, daemon=True).start()
     while True:                         # mesures et relecture des réglages, dans le fil principal
         if not ACTIVE.wait(2): refresh_settings(); continue

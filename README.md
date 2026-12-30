@@ -19,7 +19,7 @@ Donner une seconde vie à un vieil iPad 2 : un **dashboard** du PC, par le câbl
 - **[Studio](#ipad2screen-studio)** : pages, cartes, boutons, jeux, thème et services, sans toucher à un fichier.
 - **Cartes au choix** : notes à cocher, agenda (.ics), prévisions, compte à rebours, minuteur, actus RSS, photos, courbes, programmes gourmands, volume par app, raccourcis, résultat d'une commande.
 - **Grande horloge** plein écran quand le PC est éteint ou débranché, ou en touchant l'heure (3 doigts pour revenir). Sur batterie sans PC : luminosité à 10 %, et veille automatique permise à 20 % de batterie.
-- **Batterie de l'iPad** dans la carte Horloge et sur la grande horloge, avec la vitesse de charge sous Linux (« fast » ou « slow ») (demande la dernière version de l'app iPad).
+- **Batterie de l'iPad** dans la carte Horloge et sur la grande horloge, avec la vitesse de charge (« fast » ou « slow » ; sous Windows, après [cette étape](#charge-rapide-sous-windows)) (demande la dernière version de l'app iPad).
 - **Jeux** (Windows) : jeux installés avec leur pochette, jeu en cours en plein cadran avec son fond animé, temps de partie et courbes CPU / GPU / température, avec les bruitages dans un onglet.
 - **Discord et bruitages** : salon vocal, qui parle, micro et casque, volume de chaque app, sons de Discord, de tes serveurs et les tiens.
 - **2e écran (Fedora / GNOME)** : moniteur supplémentaire en 1024×768, jusqu'à 60 images/s, avec le toucher.
@@ -35,6 +35,7 @@ Donner une seconde vie à un vieil iPad 2 : un **dashboard** du PC, par le câbl
 | Studio, cartes, thèmes, pages, micro, capture | oui | oui |
 | GPU | oui | cartes AMD et Intel récentes |
 | Discord, bruitages, volume par app | oui | oui |
+| Charge rapide de l'iPad (2,1 A) | oui, avec un [réglage](#charge-rapide-sous-windows) | oui, avec le pilote `apple-mfi-fastcharge` |
 | Jeux, raccourcis clavier | oui | non |
 | 2e écran tactile | non | oui |
 
@@ -276,6 +277,13 @@ Sans Cube Hub, laisse `null` : le reste du dashboard fonctionne normalement.
 | `app/` | app iPad (Objective-C) et installation |
 | `studio/` | Ipad2Screen Studio (Rust, egui) |
 | `shell/` | commandes `IpadDash`, `Ipad2Screen`, `IpadStop` |
+
+## Charge rapide sous Windows
+Branché à un PC, l'iPad ne prend que 0,5 A : écran allumé, il se recharge à peine. Il peut en prendre 2,1 si le PC l'y autorise, ce que Windows ne fait pas. Dans PowerShell :
+```powershell
+powershell -ExecutionPolicy Bypass -File "$env:LOCALAPPDATA\ipad-screen\charge-rapide.ps1"
+```
+Windows demande les droits administrateur : le script met le pilote WinUSB de Microsoft sur l'interface photo de l'iPad 2, et le dashboard envoie ensuite la commande à chaque branchement. Mesuré sur un iPad 2 : de 150 à 950 mA dans la batterie. **En échange, l'Explorateur ne montre plus les photos de l'iPad.** Pour revenir au pilote d'origine : la même commande avec ` -Restore` à la fin. Le port USB doit pouvoir fournir ce courant.
 
 ## Dépannage
 | Problème | À vérifier |

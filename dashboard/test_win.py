@@ -195,4 +195,13 @@ games._reg = lambda *a: 0                 # un jeu Steam ouvert pendant les essa
 games.windows = lambda: [("x", "y", os.path.join(root, "Autre", "game", "Autre Jeu.exe"), time.time() - 125)]
 g = games.playing(); assert (g["id"], g["name"], g["min"], g["wait"]) == ("game-autre", "Autre", 2, False) and g["hero"]
 games.windows = lambda: []; assert games.playing() == {"id": None} and games._history()["game-autre"]
+# charge rapide : une commande par branchement, rien sans le pilote
+import ipad_power as P
+P._paths = lambda: []; assert P.ask() is None
+P._paths = lambda: ["a", "b"]; P._send = lambda x: x == "b"; assert P.ask() == "fast"
+P._send = lambda x: False; assert P.ask() == "slow"
+plugged, sent, told = [{1}], [], []; P.usbmux.devices = lambda: [{"DeviceID": i} for i in plugged[0]]
+P._send = lambda x: sent.append(1) or True; P._paths = lambda: ["a"]; P.time = type("T", (), {"monotonic": time.monotonic, "sleep": lambda s: time.sleep(.01)})
+P.start(lambda: told.append(P.speed)); time.sleep(.2); assert (len(sent), told) == (1, ["fast"])
+plugged[0] = set(); time.sleep(.2); plugged[0] = {2}; time.sleep(.2); assert (len(sent), told) == (2, ["fast", None, "fast"])
 print("OK")
