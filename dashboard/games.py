@@ -40,16 +40,22 @@ def steam_games():
 
 
 _images = {}
+def _stamp(path):
+    try: return os.path.getmtime(path)                       # image remplacée sous le même nom : à relire
+    except OSError: return 0
+
+
 def image(path, size):
     """Image recadrée en JPEG (data-URI), gardée en mémoire."""
     if not path: return ""
-    if (path, size) not in _images:
+    key = (path, size, _stamp(path))
+    if key not in _images:
         try:
             from PIL import Image, ImageOps
             b = io.BytesIO(); ImageOps.fit(Image.open(path).convert("RGB"), size).save(b, "JPEG", quality=80)
-            _images[path, size] = "data:image/jpeg;base64," + base64.b64encode(b.getvalue()).decode()
-        except Exception as e: print("image de jeu illisible :", type(e).__name__); _images[path, size] = ""
-    return _images[path, size]
+            _images[key] = "data:image/jpeg;base64," + base64.b64encode(b.getvalue()).decode()
+        except Exception as e: print("image de jeu illisible :", type(e).__name__); _images[key] = ""
+    return _images[key]
 
 
 def _logo(name):
@@ -62,13 +68,14 @@ def _logo(name):
 def _title(path):
     """Titre dessiné du jeu (PNG transparent), sans ses marges."""
     if not path: return ""
-    if ("title", path) not in _images:
+    key = ("title", path, _stamp(path))
+    if key not in _images:
         try:
             from PIL import Image
             im = Image.open(path).convert("RGBA"); im = im.crop(im.getchannel("A").getbbox()); im.thumbnail((250, 96), Image.LANCZOS)
-            b = io.BytesIO(); im.save(b, "PNG"); _images["title", path] = "data:image/png;base64," + base64.b64encode(b.getvalue()).decode()
-        except Exception as e: print("logo de jeu illisible :", type(e).__name__); _images["title", path] = ""
-    return _images["title", path]
+            b = io.BytesIO(); im.save(b, "PNG"); _images[key] = "data:image/png;base64," + base64.b64encode(b.getvalue()).decode()
+        except Exception as e: print("logo de jeu illisible :", type(e).__name__); _images[key] = ""
+    return _images[key]
 
 
 def _history():

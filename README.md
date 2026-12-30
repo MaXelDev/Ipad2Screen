@@ -149,7 +149,7 @@ La carte **Jeux** est là d'office.
 "games_folders": ["D:\\Jeux"]
 ```
   Avec `games_folders`, chaque sous-dossier compte comme un jeu, et les nouveaux apparaissent tout seuls. `"games_first": ["Minecraft"]` garde un jeu en tête de liste.
-- **Images** : l'affiche, le fond et le logo de chaque jeu viennent de Steam, d'après son nom ; le fond de Minecraft vient de SKlauncher s'il est installé. Elles restent sur ton PC (`"online_images": false` interdit la recherche). Pour choisir les tiennes, mets-les dans `%APPDATA%\ipad-screen\images` : `roblox-fond.jpg`, `roblox-affiche.jpg` ou `roblox-logo.png`.
+- **Images** : l'affiche, le fond et le logo de chaque jeu viennent de Steam, d'après son nom, et suivent les mises à jour du jeu ; le fond de Minecraft vient de SKlauncher s'il est installé. Elles restent sur ton PC (`"online_images": false` interdit la recherche). Pour choisir les tiennes, mets-les dans `%APPDATA%\ipad-screen\images` : `roblox-fond.jpg`, `roblox-affiche.jpg` ou `roblox-logo.png`.
 - **En jeu** : le jeu prend tout le cadran, dès que tu touches sa pochette. Son fond bouge lentement, avec le temps de partie et 5 minutes de courbes (bleu CPU, vert GPU, jaune température). Rien n'est injecté dans les jeux : pas d'images par seconde, mais rien non plus pour gêner un anti-triche.
 - **Température** : celle que le PC donne à Windows, en général le processeur. Rouge à partir de 90 °C. `--` si le PC ne la donne pas. La température propre d'une carte NVIDIA ou AMD n'est pas lue.
 

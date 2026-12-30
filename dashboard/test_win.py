@@ -163,6 +163,23 @@ assert games.starting([("Horizon Launcher", "x", r"C:\x\horizon-launcher.exe", 1
 assert games.detect([("Horizon", "x", r"C:\x\horizon-client.exe", 9)], 0, full)[:2] == ("game-minecraft-rust", "Minecraft Rust")
 games.tapped("game-perso"); assert games.starting([], full) == ("game-perso", "Lancement…")
 import art; assert art.plain("Cities: Skylines") == art.plain("Cities Skylines")
+# images de Steam : reprises seulement quand le jeu change de visuel
+def png(c): b = io.BytesIO(); Image.new("RGB", (4, 4), c).save(b, "PNG"); return b.getvalue()
+from PIL import Image
+import io, json
+web, asked, news = {"v": "a" * 40, "c": "red"}, [], []
+def fake(url):
+    asked.append(url)
+    if web["v"] is None: raise OSError
+    if "GetItems" not in url: return png(web["c"])
+    return json.dumps({"response": {"store_items": [{"assets": {"asset_url_format": "steam/apps/7/${FILENAME}?t=1", "library_capsule": web["v"] + "/c.jpg", "library_hero": web["v"] + "/h.jpg"}}]}}).encode()
+real = art._get, art._steam_logo, art.changed; art._get, art._steam_logo, art.changed = fake, lambda a: None, lambda: news.append(1)
+hero = os.path.join(art.CACHE, "7-fond.jpg"); color = lambda: Image.open(hero).convert("RGB").getpixel((0, 0))
+art._download("7", "Jeu", "7"); assert len(asked) == 4 and len(news) == 1 and color() == (255, 0, 0); before = games.image(hero, (4, 4))
+asked.clear(); art._download("7", "Jeu", "7"); assert len(asked) == 1 and len(news) == 1          # rien de neuf : une seule question
+web.update(v="b" * 40, c="blue"); os.utime(hero, (1, 1)); art._download("7", "Jeu", "7"); assert len(news) == 2 and color() == (0, 0, 255) and games.image(hero, (4, 4)) != before
+web["v"] = None; art._download("7", "Jeu", "7"); assert color() == (0, 0, 255) and art._next["7"] - time.monotonic() < 601   # hors ligne : on garde
+art._get, art._steam_logo, art.changed = real
 # dossier de jeux perso
 root = tempfile.mkdtemp()
 for f in (r"Mon.Jeu\MonJeu.exe", r"Mon.Jeu\unins000.exe", r"Mon.Jeu\cover.jpg", r"Autre\game\Autre Jeu.exe", r"Vide\x.txt"):
@@ -174,6 +191,7 @@ from PIL import Image
 os.makedirs(art.MINE); Image.new("RGB", (40, 20), "red").save(os.path.join(art.MINE, "autre-fond.png")); Image.new("RGB", (4, 4)).save(os.path.join(root, "Mon.Jeu", "cover.jpg"))
 lib = games.library(); assert lib[0]["label"] == "Mon Jeu" and {g["label"] for g in lib} >= {"Autre", "Mon Jeu"} and games.ACTIONS["game-autre"].endswith("Autre Jeu.exe")
 assert next(g for g in lib if g["label"] == "Autre")["cover"].startswith("data:image/jpeg")
+games._reg = lambda *a: 0                 # un jeu Steam ouvert pendant les essais
 games.windows = lambda: [("x", "y", os.path.join(root, "Autre", "game", "Autre Jeu.exe"), time.time() - 125)]
 g = games.playing(); assert (g["id"], g["name"], g["min"], g["wait"]) == ("game-autre", "Autre", 2, False) and g["hero"]
 games.windows = lambda: []; assert games.playing() == {"id": None} and games._history()["game-autre"]
