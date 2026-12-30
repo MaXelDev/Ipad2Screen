@@ -116,6 +116,27 @@ D.state = {"status": "ok", "channel": None}; assert B.state()["to"] == "linked" 
 assert win.run("@sound s-2") and win.run("@sound s-f-mon-rire-mp3") and not win.run("@sound s-999") and played[0] == "son2" and played[1].endswith("Mon Rire.mp3")
 D.state = {"status": "ok", "channel": "Mine"}; assert B.state()["to"] == "all" and B.play("s-2") and D._todo.get_nowait() == ("2", "0") and len(played) == 2
 
+# réglages du Studio : ordre, nom, caché, supprimé ; sons de serveurs gardés quand Discord est fermé
+os.makedirs(B.CACHE, exist_ok=True); open(os.path.join(B.CACHE, "son-55.mp3"), "w").close()
+real_path, real_player = B.path, B._player; B.path = lambda i: os.path.join(B.CACHE, "son-%s.mp3" % i); B._player = lambda: None
+B._keep([{"sound_id": "55", "guild_id": "9", "name": "Serveur"}]); D.sounds = []; D.state = {"status": "closed"}; B.start()
+assert B.listing()[-1]["label"] == "Serveur" and B.state()["to"] == "linked"
+providers.CFG.update(sounds_order=["s-55", "s-4"], sounds_hidden=["s-1"], sounds_deleted=["s-2"], sounds_names={"s-55": "Klaxon"}); l = B.listing()
+assert [x["id"] for x in l][:2] == ["s-55", "s-4"] and (l[0]["label"], l[0]["name"]) == ("Klaxon", "Serveur") and [x["id"] for x in l if x.get("off")] == ["s-1"] and [x["id"] for x in l if x.get("gone")] == ["s-2"]
+for k in ("order", "hidden", "deleted", "names"): del providers.CFG["sounds_" + k]
+B.path, B._player = real_path, real_player
+
+# vrai lecteur de Windows, son muet : le fichier s'efface une fois fini
+import queue, wave
+quiet = os.path.join(B.FOLDER, "muet.wav")
+with wave.open(quiet, "wb") as f: f.setnchannels(1); f.setsampwidth(2); f.setframerate(8000); f.writeframes(bytes(4000))
+closed, real_mci = [], B._mci
+def spy(c):
+    r = real_mci(c)
+    if c == "close bruit": closed.append(1)
+    return r
+B._mci = spy; B._play = queue.Queue(); threading.Thread(target=B._player, daemon=True).start(); B._play.put(quiet); until(lambda: closed); os.remove(quiet)
+
 # un son fini est refermé, sinon Windows refuse d'effacer le fichier
 import queue; mci = []; B._play = queue.Queue(); B._ogg = lambda p: False; B._mci = lambda c: mci.append(c) or ("stopped" if "status" in c else "")
 threading.Thread(target=B._player, daemon=True).start(); B._play.put("x.mp3"); until(lambda: mci[-2:] == ["status bruit mode", "close bruit"])

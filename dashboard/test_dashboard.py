@@ -47,7 +47,7 @@ raw = {"pages": [{"id": "p", "top": ["clock", "clock", "games", "cpu", "zzz", No
        "theme": {"vars": {"--bg": "#010203", "--x": "url(http://x)", "body": "#010203", "--r": "8px", "--card": "rgba(1,2,3,.5)"}, "fx": "?"}, "night": {"on": True, "from": "23:00", "to": "7:00"}}
 lay = W(raw); g = lay["pages"][0]
 assert [c["id"] for c in g["top"]] == ["clock"] and [c["id"] for c in g["stats"]] == ["cpu", "j"] and g["bottom"][0] == {"id": "memo", "size": 3} and g["bottom"][2] == {"id": "c", "size": 2, "color": "#ff0000", "title": "T"}
-assert layout.used(W({"pages": [{"bottom": ["games", "discord", "sounds", "notion"]}]}, False)) == {"discord", "sounds", "notion"} and "games" not in p.FAST
+assert layout.used(W({"pages": [{"bottom": ["games", "discord", "sounds", "notion"]}]}, False)) == {"discord", "sounds", "notion"} and ("games" in p.FAST) == p.WIN
 assert "games" not in layout.used(W(raw, False)) and set(lay["cards"]) == {"memo", "c", "j", "rac"}
 v = layout.view(lay, p.menu); assert "secret" not in json.dumps(v) and v["theme"]["vars"] == {"--bg": "#010203", "--r": "8px", "--card": "rgba(1,2,3,.5)"} and v["night"] is None and p.ACTIONS.pop("z1") == "secret"
 assert layout.sources(lay) == {"stats", "weather", "discord"}
@@ -84,7 +84,7 @@ for m in [m for m in sys.modules if m.split(".")[0] == "cubehub"]: del sys.modul
 sys.path[:] = [d for d in sys.path if d != cube.ROOT]
 providers.CFG["cube_hub"] = "/dossier/absent"; importlib.reload(cube)
 assert cube.state() == cube.sprite() == providers.OFF and cube.action() is None
-cube.ROOT = "/x"; assert cube.action().endswith(".OpenHub"); cube.ROOT = ""      # appui sur la carte Claude
+cube.ROOT = "/x"; assert cube.action() is None if p.WIN else cube.action().endswith(".OpenHub"); cube.ROOT = ""      # appui sur la carte Claude
 f.close(); b.close(); assert l.dead.wait(2)
 
 # porte du Studio : sans le bon jeton, rien ; avec, il reçoit tout et peut changer de page
@@ -112,6 +112,7 @@ def helper(*a): return subprocess.run([sys.executable, os.path.join(os.path.dirn
 assert json.loads(helper("secret-state", "absent-xyz").stdout) == {"absent-xyz": False}
 assert json.loads(helper("autostart", "state").stdout)["on"] in (True, False) and isinstance(json.loads(helper("apps").stdout), list)
 assert helper("rien").returncode == 2 and helper().returncode == 2
+if p.WIN: print("OK"); sys.exit()      # la suite est propre à Linux : test_win.py pour Windows
 # Linux : volumes par app, bruitages, Discord (faux serveur sur une socket)
 import linux, sounds as B, discord_rpc as D, struct
 stream = lambda i, name, exe, vol, mute=False: {"index": i, "mute": mute, "volume": {"front-left": {"value_percent": "%d%%" % vol}, "front-right": {"value_percent": "%d%%" % vol}}, "properties": {"application.name": name, "application.process.binary": exe}}
