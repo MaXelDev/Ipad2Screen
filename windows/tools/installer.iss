@@ -9,6 +9,7 @@ AppPublisherURL=https://github.com/MaXelDev/Ipad2Screen
 DefaultDirName={localappdata}\ipad-screen
 DisableDirPage=yes
 DefaultGroupName=Ipad2Screen
+UsePreviousGroup=no
 DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
 ArchitecturesAllowed=x64compatible
@@ -36,7 +37,7 @@ Type: filesandordirs; Name: "{app}\dashboard"
 Type: filesandordirs; Name: "{app}\app"
 Type: filesandordirs; Name: "{app}\runtime"
 ; Raccourcis de l'ancien nom, jusqu'à la 1.2
-Type: files; Name: "{group}\iPad Screen*.lnk"
+Type: filesandordirs; Name: "{userprograms}\iPad Screen"
 Type: files; Name: "{userdesktop}\iPad Screen Studio.lnk"
 
 [Files]
