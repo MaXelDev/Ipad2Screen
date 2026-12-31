@@ -6,7 +6,7 @@ Donner une seconde vie à un vieil iPad 2 : un **dashboard** du PC, par le câbl
 
 **[Télécharger la dernière version](https://github.com/MaXelDev/Ipad2Screen/releases/latest)** : `Ipad2Screen-Setup-….exe` (Windows) ou `ipad2screen-…-linux.tar.gz` (Fedora).
 
-> Le projet s'appelait **iPad Screen** jusqu'à la version 1.2.0, dont les dossiers et les commandes portent encore l'ancien nom (`ipad-screen`, `IpadScreen`). La prochaine version les renomme toute seule et garde tes réglages.
+> Le projet s'appelait **iPad Screen** jusqu'à la version 1.2.0. La 1.3.0 reprend tes réglages toute seule. Sous Windows, les dossiers gardent l'ancien nom (`ipad-screen`).
 
 ![Ipad2Screen Studio](docs/studio.png)
 *Ipad2Screen Studio : on glisse les cartes sur l'aperçu, l'iPad suit en direct. Données inventées.*
@@ -301,7 +301,7 @@ Windows demande les droits administrateur : le script met le pilote WinUSB de Mi
 - Safari 9 ne gère ni `grid`, ni `gap` en flexbox, ni ES6. Un navigateur récent le masque : vérifie avec `app/deploy.sh shot capture.png`, ou sans SSH : `pkill -USR1 -f push_cable.py`, puis `afcclient get ipadscreen-shot.png` (avec `OPENSSL_CONF=tools/legacy-ssl.cnf`).
 - Recompiler l'app : [Theos](https://theos.dev) dans `~/theos`, une [chaîne pour Linux](https://github.com/kabiroberai/swift-toolchain-linux), le SDK `iPhoneOS9.3` ([theos/sdks](https://github.com/theos/sdks)), et `app/liblaunch.tbd` copié dans `usr/lib/system/` de ce SDK. `app/deploy.sh` compile alors tout seul.
 
-- Windows : `python -m venv windows\.venv`, puis `windows\.venv\Scripts\pip install -r windows\requirements.txt`. Lancement : `windows\ipad_screen.py`. Tests : `dashboard\test_dashboard.py` et `dashboard\test_win.py`. Fichiers de release : `windows\tools\build_installer.py 1.2.0` (il faut aussi [Rust](https://rustup.rs) et Inno Setup 6).
+- Windows : `python -m venv windows\.venv`, puis `windows\.venv\Scripts\pip install -r windows\requirements.txt`. Lancement : `windows\ipad_screen.py`. Tests : `dashboard\test_dashboard.py` et `dashboard\test_win.py`. Fichiers de release : `windows\tools\build_installer.py 1.3.0` (il faut aussi [Rust](https://rustup.rs) et Inno Setup 6).
 - Studio : `cd studio && cargo run`. Sous Fedora : `sudo dnf install cargo` d'abord ; `cargo build --release` crée `target/release/ipad-studio` (environ 8 Mo). Tests, avec de vrais clics simulés : `cargo test`. Captures de chaque écran : `IPAD_STUDIO_SHOTS=dossier cargo test pictures`.
 - À chaque envoi sur GitHub, tout est compilé et testé dans un conteneur Fedora (`.github/workflows/fedora.yml`), qui garde aussi l'archive Linux prête à installer.
 
